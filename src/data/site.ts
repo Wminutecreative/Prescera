@@ -5,12 +5,14 @@ export interface NavLink { label: string; href: string; soon?: boolean }
 /* Links are root-relative so they work from every page. */
 export const NAV_LINKS: NavLink[] = [
   { label: "About us", href: "/about" },
+  { label: "Blog", href: "/blog" },
   // { label: "Careers", href: "#", soon: true },
 ];
 
 export const FOOTER_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
+  { label: "Blog", href: "/blog" },
   // { label: "Careers", href: "#", soon: true },
   { label: "Request access", href: "/#briefing" },
 ];
@@ -20,6 +22,21 @@ export const ABOUT = {
   title: "About us · Prescera Labs",
   description: "Prescera Labs is a cybersecurity AI lab building foundation models for cyber defence, so security teams can act at machine speed.",
 };
+
+/* Blog page copy, from the review file "Prescera Labs - All Pages Draft V1 (22-10-26)". */
+export const BLOG = {
+  title: "Blog · Prescera Labs",
+  description: "The Prescera Labs blog: reports on how the newest AI models attack, tested on Nilgiri, our private test network. Each one gives the method, the results and the limits.",
+  lede: "Each new AI model, tested as an attacker. Reports, methods and notes on how far they get.",
+};
+
+/* Blog categories, in filter order. The key is what a post's `category` field holds; keep in sync with .pages.yml.
+   Colour: results = orange (attackers), method = sand (how we test), defence = steel, notes = white. */
+export const BLOG_CATEGORIES = { results: "Test results", method: "How we test", defence: "Defending networks", notes: "Notes" } as const;
+export type BlogCategory = keyof typeof BLOG_CATEGORIES;
+
+/* Cover drawings a post can use (src/scripts/blog-covers.js draws each one; no image files needed). */
+export const BLOG_ART = ["attack6", "gauge", "build", "sort", "spread", "hops", "limits"] as const;
 
 /* Team groups, in display order. The first group shows as large portraits, the rest as compact rows.
    The CMS (.pages.yml) offers the same list; keep them in sync. */

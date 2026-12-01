@@ -1,0 +1,32 @@
+---
+/* One blog card. kind: "lg" = the big featured card (shows the description), "row" = the two beside it, "" = the grid.
+   The cover is drawn by src/scripts/blog-covers.js. data-* attributes feed the listing's search, filter and sort.
+   A post marked soon: true has no page yet, so its card is not a link and says "Coming soon". */
+import { BLOG_CATEGORIES } from "../../data/site";
+import { type Post, postUrl, shortDate, isoDate, readTime, seed } from "../../data/blog";
+
+interface Props { post: Post; kind?: "lg" | "row" | ""; grid?: boolean }
+const { post, kind = "", grid = false } = Astro.props;
+const d = post.data;
+const cat = BLOG_CATEGORIES[d.category];
+const Tag = d.soon ? "div" : "a";
+---
+<Tag
+  class={`card${kind ? ` card--${kind}` : ""}${d.soon ? " card--soon" : ""}`}
+  href={d.soon ? undefined : postUrl(post)}
+  data-post={grid ? post.id : undefined}
+  data-cat={grid ? d.category : undefined}
+  data-date={grid ? isoDate(d.date) : undefined}
+  data-q={grid ? `${d.title} ${d.description} ${cat}`.toLowerCase() : undefined}
+>
+  <div class="cover"><canvas data-cv={d.art} data-seed={seed(post.id)} aria-hidden="true"></canvas></div>
+  <div class="card__body">
+    <div class="card__tags"><span class={`bchip bchip--${d.category}`}>{cat}</span></div>
+    <h3 class="card__t" data-t>{d.title}</h3>
+    {kind === "lg" && <p class="card__d">{d.description}</p>}
+    <div class="card__foot">
+      <span class="meta"><time datetime={isoDate(d.date)}>{shortDate(d.date)}</time><span class="meta__sep" aria-hidden="true"></span>{d.soon ? <span class="card__soon">Coming soon</span> : <span>{readTime(post)} min read</span>}</span>
+      {!d.soon && <i class="card__go" aria-hidden="true">→</i>}
+    </div>
+  </div>
+</Tag>
