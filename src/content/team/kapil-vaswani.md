@@ -12,4 +12,4 @@ x: ""
 draft: false
 ---
 
-Cybersecurity Researcher with leading research in hardware, cloud and AI security. His research has led to top tier publications, new security capabilities in NVIDIA GPUs, and services in Azure including Azure Confidential GPU VMs and Azure Confidential Clean Rooms. Phd from Indian Institute of Science. Always up for a game of chess with coffee.
+Cybersecurity Researcher with leading research in hardware, cloud and AI security. His research has led to top tier publications, new security capabilities in NVIDIA GPUs, and services in Azure including Azure Confidential GPU VMs and Azure Confidential Clean Rooms. PhD from Indian Institute of Science. Always up for a game of chess with coffee.
