@@ -12,4 +12,4 @@ x: ""
 draft: false
 ---
 
-Leads product and GTM. Former COO of Sahamati; founding leader behind India’s top two Account Aggregators. MBA, IIM Lucknow
+Leads product and GTM. Former COO of Sahamati; founding leader behind India’s top two Account Aggregators. MBA, IIM Lucknow.

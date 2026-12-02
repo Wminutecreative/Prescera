@@ -12,4 +12,4 @@ x: ""
 draft: false
 ---
 
-Research Intern: Focused on benchmarking large language models and building infrastructure to test and compare AI models on cybersecurity tasks. Spends his free time on the flightradar24 app tracking planes
+Research Intern: Focused on benchmarking large language models and building infrastructure to test and compare AI models on cybersecurity tasks. Spends his free time on the flightradar24 app tracking planes.

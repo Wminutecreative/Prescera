@@ -12,4 +12,4 @@ x: ""
 draft: false
 ---
 
-Cryptography and Privacy researcher with interests in provable security of digital signatures, authentication primitives, Blockchain protocols and Differential privacy. He has worked at several industrial research labs including Microsoft Research, CSIRO Australia, British Telecom labs, UK and co-founded a security start-up in Two Factor Authentication (2FA) space. Phd: INRIA France, BTech+MTech: IIT Delhi. Loves hiking and badminton.
+Cryptography and Privacy researcher with interests in provable security of digital signatures, authentication primitives, Blockchain protocols and Differential privacy. He has worked at several industrial research labs including Microsoft Research, CSIRO Australia, British Telecom labs, UK and co-founded a security start-up in Two Factor Authentication (2FA) space. PhD: INRIA France, BTech+MTech: IIT Delhi. Loves hiking and badminton.

@@ -1,12 +1,17 @@
 ---
 /* BLOG · listing. The design from the review file "Prescera Labs - All Pages Draft V1 (22-10-26)" (blog page, index view),
    on the live site's nav, footer and mobile bar. Posts come from src/content/blog (see src/content.config.ts).
-   Every card is in the HTML for search engines; src/scripts/blog-list.js adds search, category filter, sort and pages. */
+   Every card is in the HTML for search engines; src/scripts/blog-list.js adds search, category filter, sort and pages.
+   A rest route ([...index]) so /blog can be left out of the build while SHOW_BLOG is false (src/data/site.ts). */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BlogCard from "../../components/blog/BlogCard.astro";
-import { BLOG, BLOG_CATEGORIES } from "../../data/site";
+import { BLOG, BLOG_CATEGORIES, blogOn } from "../../data/site";
 import { getPosts } from "../../data/blog";
 import "../../styles/blog.css";
+
+export function getStaticPaths() {
+  return blogOn ? [{ params: { index: undefined } }] : [];
+}
 
 const posts = await getPosts();
 /* featured: the pinned post (or the newest), then the two newest after it */

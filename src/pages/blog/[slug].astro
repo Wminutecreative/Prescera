@@ -5,11 +5,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AiSummary from "../../components/blog/AiSummary.astro";
 import { render } from "astro:content";
-import { BLOG_CATEGORIES } from "../../data/site";
+import { BLOG_CATEGORIES, blogOn } from "../../data/site";
 import { getPosts, type Post, longDate, isoDate, readTime } from "../../data/blog";
 import "../../styles/blog.css";
 
 export async function getStaticPaths() {
+  if (!blogOn) return []; /* blog hidden: see SHOW_BLOG in src/data/site.ts */
   const posts = await getPosts();
   return posts.filter((post) => !post.data.soon).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
