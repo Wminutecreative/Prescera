@@ -1,0 +1,111 @@
+---
+/* BLOG · listing. The design from the review file "Prescera Labs - All Pages Draft V1 (22-10-26)" (blog page, index view),
+   on the live site's nav, footer and mobile bar. Posts come from src/content/blog (see src/content.config.ts).
+   Every card is in the HTML for search engines; src/scripts/blog-list.js adds search, category filter, sort and pages.
+   A rest route ([...index]) so /blog can be left out of the build while SHOW_BLOG is false (src/data/site.ts). */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogCard from "../../components/blog/BlogCard.astro";
+import { BLOG, BLOG_CATEGORIES, blogOn } from "../../data/site";
+import { getPosts } from "../../data/blog";
+import "../../styles/blog.css";
+
+export function getStaticPaths() {
+  return blogOn ? [{ params: { index: undefined } }] : [];
+}
+
+const posts = await getPosts();
+/* featured: the pinned post (or the newest), then the two newest after it */
+const lead = posts.find((p) => p.data.featured && !p.data.soon) ?? posts.find((p) => !p.data.soon) ?? posts[0];
+const side = posts.filter((p) => p !== lead).slice(0, 2);
+const featured = [lead, ...side].filter(Boolean).map((p) => p.id);
+const counts = Object.fromEntries(Object.keys(BLOG_CATEGORIES).map((k) => [k, posts.filter((p) => p.data.category === k).length]));
+/* only offer the categories that have posts */
+const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => counts[k] > 0);
+---
+<BaseLayout title={BLOG.title} description={BLOG.description}>
+  <div class="blog" data-blog-list data-featured={featured.join(",")} data-total={posts.length}>
+
+    <!-- 1. Listing header: breadcrumb, title, search -->
+    <section class="lhead" aria-labelledby="h-page">
+      <div class="wrap">
+        <nav class="crumbs rv" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+        <div class="lhead__in">
+          <div class="lhead__copy">
+            <h1 id="h-page" class="rv">Blog</h1>
+            <p class="lede rv">{BLOG.lede}</p>
+          </div>
+          <div class="lhead__search rv">
+            <label class="search search--lg"><span class="sr">Search the blog</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="M10.5 10.5 14 14" /></svg>
+              <input type="search" placeholder="Search the blog" autocomplete="off" data-search />
+              <kbd aria-hidden="true">/</kbd>
+              <button type="button" class="search__x" aria-label="Clear search" data-clear hidden>×</button>
+            </label>
+            <p class="tries"><span>Try</span><button type="button" data-try="Nilgiri">Nilgiri</button><button type="button" data-try="alerts">Alerts</button><button type="button" data-try="limits">Limits</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Category navigation: sticky under the site nav -->
+    <section class="list" id="all" aria-labelledby="h-all">
+      <div class="fbar">
+        <div class="wrap fbar__in">
+          <p id="h-all" class="sr">Browse the blog</p>
+          <div class="fbar__cats" role="tablist" aria-label="Filter by category" data-cats>
+            <button type="button" class="bpill" role="tab" data-cat="all" aria-selected="true">All <b>{posts.length}</b></button>
+            {cats.map(([k, name]) => <button type="button" class="bpill" role="tab" data-cat={k} aria-selected="false">{name} <b>{counts[k]}</b></button>)}
+          </div>
+          <label class="sort"><span class="sr">Sort</span>
+            <select data-sort><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+          </label>
+        </div>
+      </div>
+
+      <!-- 3. Featured (shown when browsing All with no search) -->
+      {lead && (
+        <div class={`wrap feat${side.length ? "" : " feat--solo"}`} data-featwrap>
+          <h2 class="sr">Featured posts</h2>
+          <div class="feat__grid">
+            <BlogCard post={lead} kind="lg" />
+            {side.length > 0 && <div class="feat__side">{side.map((p) => <BlogCard post={p} kind="row" />)}</div>}
+          </div>
+        </div>
+      )}
+
+      <!-- 4. Latest / filtered results, with pages -->
+      <div class="wrap" data-listwrap>
+        <div class="list__head"><h2 class="list__h" data-listh>All posts</h2><p class="list__count" aria-live="polite" data-count></p></div>
+        <div class="cards" data-cards>
+          {posts.map((p) => <BlogCard post={p} grid />)}
+        </div>
+        <div class="empty" data-empty hidden>
+          <p class="empty__t">Nothing matches that search.</p>
+          <p class="empty__d">Try another word, or show every category.</p>
+          <button type="button" class="blink" data-reset>Show all posts <i aria-hidden="true">→</i></button>
+        </div>
+        <nav class="pager" aria-label="Pages" data-pager hidden></nav>
+      </div>
+    </section>
+
+    <!-- 5. The publishing standard -->
+    <section class="bsec" id="standard" aria-labelledby="h-std">
+      <div class="wrap">
+        <header class="bsec-head">
+          <div><h2 id="h-std" class="rv">What every report contains.</h2></div>
+          <p class="lede rv">The same four parts, in the same order, so one report can be read against the next.</p>
+        </header>
+        <ol class="std">
+          <li class="rv"><span class="std__n">01</span><h3>Method</h3><p>The network, the models, how many attempts each, and how every number is counted.</p></li>
+          <li class="rv"><span class="std__n">02</span><h3>Results</h3><p>Every figure with the count behind it. Averages are labelled as averages.</p></li>
+          <li class="rv"><span class="std__n">03</span><h3>What we could not do</h3><p>The limits of the test, and what the numbers do not show.</p></li>
+          <li class="rv"><span class="std__n">04</span><h3>What we leave out</h3><p>Reports never include attack instructions or any client's data.</p></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import "../../scripts/blog-list.js";
+</script>

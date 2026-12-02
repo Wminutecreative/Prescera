@@ -1,0 +1,114 @@
+---
+/* BLOG · post page. The design from the review file "Prescera Labs - All Pages Draft V1 (22-10-26)" (blog page, report view),
+   on the live site's nav, footer and mobile bar. One page per file in src/content/blog; the file name is the address.
+   The contents list is built from the post's ## headings, numbered 01, 02... in order. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AiSummary from "../../components/blog/AiSummary.astro";
+import { render } from "astro:content";
+import { BLOG_CATEGORIES, blogOn } from "../../data/site";
+import { getPosts, type Post, longDate, isoDate, readTime } from "../../data/blog";
+import "../../styles/blog.css";
+
+export async function getStaticPaths() {
+  if (!blogOn) return []; /* blog hidden: see SHOW_BLOG in src/data/site.ts */
+  const posts = await getPosts();
+  return posts.filter((post) => !post.data.soon).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const d = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2).map((h, i) => ({ ...h, n: String(i + 1).padStart(2, "0") }));
+const url = new URL(`/blog/${post.id}`, Astro.site).href;
+const kind = d.label?.toLowerCase().startsWith("report") ? "report" : "post";
+const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${longDate(d.date)}. ${url.replace(/^https?:\/\/(www\.)?/, "")}`;
+---
+<BaseLayout title={`${d.title} · Prescera Labs`} description={d.description}>
+  <div class="blog" data-blog-post>
+    <section class="rhead" aria-labelledby="h-post">
+      <div class="wrap">
+        <a class="blink blink--back rhead__back" href="/blog"><i aria-hidden="true">←</i> All posts</a>
+        <div class="rhead__in">
+          <div class="rhead__copy">
+            <div class="byline">
+              <span class={`bchip bchip--${d.category}`}>{BLOG_CATEGORIES[d.category]}</span>
+              {d.label && <span class="byline__no">{d.label}</span>}
+              {d.label && <span class="meta__sep" aria-hidden="true"></span>}
+              <time datetime={isoDate(d.date)}>{longDate(d.date)}</time>
+              <span class="meta__sep" aria-hidden="true"></span>
+              <span>{readTime(post)} min read</span>
+            </div>
+            <h1 id="h-post">{d.title}</h1>
+            <p class="rhead__abs">{d.abstract ?? d.description}</p>
+          </div>
+          {d.facts.length > 0 && (
+            <aside class="rhead__side">
+              <dl class="ledger">{d.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+            </aside>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="rbody">
+        <aside class="rrail" aria-label={`In this ${kind}`}>
+          <AiSummary url={url} kind={kind} />
+          <div class="rrail__in">
+            {toc.length > 1 && (
+              <nav>
+                <p class="toc__h">In this {kind}</p>
+                <div class="toc" data-toc>{toc.map((h) => <a href={`#${h.slug}`}><span>{h.n}</span>{h.text}</a>)}</div>
+              </nav>
+            )}
+            <div class="rcta">
+              <p class="rcta__t">Questions about this {kind}?</p>
+              <p class="rcta__d">Ask about the method, the network or the models we tested. A founder replies by email.</p>
+              <a class="btn btn--sm rcta__b" href="/#briefing">Request access <i aria-hidden="true">→</i></a>
+              <p class="rcta__m">We use your details only to reply.</p>
+            </div>
+          </div>
+        </aside>
+
+        <article class="article">
+          <div class="msum"><AiSummary url={url} kind={kind} /></div>
+          {toc.length > 1 && (
+            <details class="mtoc">
+              <summary>In this {kind} <i aria-hidden="true">+</i></summary>
+              <div class="toc" data-toc>{toc.map((h) => <a href={`#${h.slug}`}><span>{h.n}</span>{h.text}</a>)}</div>
+            </details>
+          )}
+
+          <div class="prose" data-prose>
+            <Content />
+            {d.cite && (
+              <div class="cite">
+                <div class="cite__h"><span>Cite this {kind}</span><button class="copy" type="button" data-copy-cite>Copy</button></div>
+                <code data-cite>{cite}</code>
+              </div>
+            )}
+          </div>
+
+          <div class="mcta"><div class="rcta">
+            <p class="rcta__t">Questions about this {kind}?</p>
+            <p class="rcta__d">Ask about the method, the network or the models we tested. A founder replies by email.</p>
+            <a class="btn btn--sm rcta__b" href="/#briefing">Request access <i aria-hidden="true">→</i></a>
+            <p class="rcta__m">We use your details only to reply.</p>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  {d.math && (
+    <script is:inline>
+      /* MathJax 3 (LaTeX): inline $...$, display $$...$$. Loaded only on posts with math: true. */
+      window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] }, options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] }, chtml: { scale: 1.04 } };
+    </script>
+  )}
+  {d.math && <script is:inline async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>}
+</BaseLayout>
+
+<script>
+  import "../../scripts/blog-post.js";
+</script>

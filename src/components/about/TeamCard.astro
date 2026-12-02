@@ -1,0 +1,70 @@
+---
+/* One person: round photo (initials when there is none), link buttons on the photo (shown on hover or focus,
+   always on touch screens), name, role, and the card bio clamped to three lines.
+   "Read more" shows when the bio runs past three lines or the full bio is longer than the card bio; it opens the
+   popup with a copy of this card's hidden full-bio block (full bio from the Markdown body, and every link). */
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props { person: CollectionEntry<"team"> }
+const { person } = Astro.props;
+const { name, role, photo, summary, linkedin, scholar, website, x, draft } = person.data;
+const { Content } = await render(person);
+const body = person.body?.trim() ?? "";
+const plain = (t: string) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_#>`]/g, "").replace(/\s+/g, " ").trim();
+const cardBio = summary.trim() || plain(body);
+const longer = Boolean(body) && plain(body).length > plain(cardBio).length;
+const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const isGit = website ? /^https?:\/\/(www\.)?github\.com\//.test(website) : false;
+const links = [
+  { href: linkedin, label: "LinkedIn", icon: "in" },
+  { href: scholar, label: "Google Scholar", icon: "gs" },
+  { href: website, label: isGit ? "GitHub" : "Website", icon: isGit ? "gh" : "web" },
+  { href: x, label: "X", icon: "x" },
+].filter((l) => l.href);
+---
+<li class="tm rv" data-tm>
+  <div class="tm__ph">
+    {photo ? (
+      <Image src={photo} alt={name} widths={[176, 352]} sizes="176px" data-tm-img />
+    ) : (
+      <div class="tm__ini" role="img" aria-label={name} data-tm-img>{initials}</div>
+    )}
+    {draft && <span class="tm__draft">Draft · dev only</span>}
+    {links.length > 0 && (
+      <div class="tm__social">
+        {links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${name} on ${l.label}`} title={l.label}>
+            {l.icon === "in" && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22zM8.34 8h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v7.44h-4.56v-6.6c0-1.57-.03-3.6-2.19-3.6-2.2 0-2.53 1.71-2.53 3.48V22H8.34z" /></svg>}
+            {l.icon === "gs" && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9z" /><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z" /></svg>}
+            {l.icon === "gh" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" /></svg>}
+            {l.icon === "web" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><ellipse cx="12" cy="12" rx="4" ry="9.5" /><path d="M2.5 12h19" /></svg>}
+            {l.icon === "x" && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.4 4.73H5.58z" /></svg>}
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+  <div class="tm__body">
+    <h3>{name}</h3>
+    {role && <p class="tm__role">{role}</p>}
+    {cardBio && <p class="tm__bio" data-tm-bio>{cardBio}</p>}
+    {body && (
+      <button class="tm__more" type="button" aria-haspopup="dialog" data-tm-more data-longer={longer ? "" : undefined} hidden>Read more</button>
+    )}
+  </div>
+  {body && (
+    <div class="tm__full" hidden data-tm-full>
+      <h3>{name}</h3>
+      {role && <p class="tm__role">{role}</p>}
+      <div class="tdlg__bio"><Content /></div>
+      {links.length > 0 && (
+        <ul class="tdlg__links">
+          {links.map((l) => (
+            <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" /></svg></a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )}
+</li>
