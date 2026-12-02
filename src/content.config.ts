@@ -12,14 +12,19 @@ const team = defineCollection({
       name: z.string(),
       /* leave empty until the title is confirmed */
       role: z.string().default(""),
-      group: z.enum(TEAM_GROUPS),
-      /* lower numbers show first within a group */
+      /* kept for the CMS; the page shows one grid in `order` */
+      group: z.enum(TEAM_GROUPS).default("Research"),
+      /* lower numbers show first in the team grid */
       order: z.number().default(100),
+      /* short bio on the card (three lines show); the body is the full bio in the "Read more" popup.
+         Leave empty to use the body on the card too. */
+      summary: z.string().default(""),
       photo: image().optional(),
       linkedin: z.string().url().optional().or(z.literal("")),
       scholar: z.string().url().optional().or(z.literal("")),
       /* any other profile (university page, personal site) */
       website: z.string().url().optional().or(z.literal("")),
+      x: z.string().url().optional().or(z.literal("")),
       /* drafts show in `npm run dev` only, never on the live site */
       draft: z.boolean().default(false),
     }),

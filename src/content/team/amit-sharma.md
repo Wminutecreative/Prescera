@@ -1,13 +1,15 @@
 ---
 name: Amit Sharma
-role: Founder
+role: "Co-founder"
 group: Founders
 photo: ../../assets/team/amit-sharma.jpg
 order: 20
+summary: "ML researcher and former Microsoft Research scientist. Co-creator of DoWhy and the PyWhy ecosystem, powering causal AI worldwide with millions of installations. PhD, Cornell University; B.Tech, IIT Kharagpur."
 linkedin: "https://www.linkedin.com/in/amitshar/"
-scholar: "https://scholar.google.com/citations?hl=en&user=CXgQufgAAAAJ"
-website: ""
+scholar: "https://scholar.google.com/citations?user=CXgQufgAAAAJ"
+website: "https://amitsharma.in/"
+x: ""
 draft: false
 ---
 
-Bio to come. This placeholder runs to a realistic length so the design can be checked: two to four lines on current focus, past work and one line of proof, written in plain words and kept under sixty words in total.
+Machine learning researcher and former Microsoft Research scientist who worked on post-training large reasoning models. Co-creator of DoWhy and the PyWhy ecosystem, widely used in causal AI. PhD, Cornell University; B.Tech, IIT Kharagpur.
