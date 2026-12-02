@@ -1,6 +1,6 @@
 ---
 name: Deepti Pandey
-role: "Manager Business Operations"
+role: "Business Operations Manager"
 group: Leadership
 photo: ../../assets/team/deepti-pandey.jpg
 order: 100
