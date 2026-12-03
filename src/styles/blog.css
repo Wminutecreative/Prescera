@@ -214,7 +214,7 @@ html.bjs .blog .fchart:not(.is-on) .frow__fill{transform:scaleX(0)}
 .blog .list{padding-top:72px}
 }
 .blog .list__count{padding:28px 0 20px;font-family:var(--font-mono);font-size:14px;color:var(--subtle)}
-.blog .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}
+.blog .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
 .blog .cards .card__t{font-size:19px}
 @media (max-width:1199px){
 .blog .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -486,3 +486,90 @@ html.no-motion .blog .card:hover{transform:none!important}
 .blog .card--soon:hover { transform: none !important; border-color: var(--rule-strong) !important; box-shadow: none; }
 .blog .card--soon:hover .card__t { color: inherit; }
 .blog .card__soon { color: var(--model); }
+
+/* ---------- Cover picture at the top of a post, and the card cover when a post has one ---------- */
+.blog .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;transition:transform .9s var(--out),filter .6s var(--ease)}
+.blog .card:hover .cover img{filter:brightness(1.12)}
+.blog .phero{display:block;width:100%;height:auto;margin:0 0 40px;border:1px solid var(--rule-strong);border-radius:2px}
+
+/* ---------- Plain lists, tables and code inside a post ---------- */
+.blog .prose > ol,.blog .prose > ul{margin:20px 0 0;padding-left:24px}
+.blog .prose > ol{list-style:decimal}
+.blog .prose > ul{list-style:disc}
+.blog .prose > ol li,.blog .prose > ul li{font-size:18px;line-height:1.7;color:#D6D6D6;margin-bottom:12px;padding-left:4px}
+.blog .prose > ol li::marker,.blog .prose > ul li::marker{color:var(--attack);font-family:var(--font-mono);font-size:15px}
+.blog .prose code{font-family:var(--font-mono);font-size:.86em;color:#F0F0F0;background:rgba(255,255,255,.07);border-radius:3px;padding:.08em .32em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.blog .prose p a,.blog .prose li a,.blog .prose td a{color:var(--text);text-decoration:underline;text-decoration-color:rgba(232,112,58,.7);text-underline-offset:3px}
+.blog .prose p a:hover,.blog .prose li a:hover,.blog .prose td a:hover{color:#E8703A}
+
+/* ---------- Figures drawn as inline SVG (the Bluetooth post). Classes are prefixed l2- so they never meet the site's own ---------- */
+.blog .l2-figwrap{position:relative;margin:40px 0 12px;border:1px solid var(--rule-strong);border-radius:2px;overflow-x:auto;background:#171717}
+.blog .l2-fig{display:block;width:100%;height:auto;min-width:640px}
+.blog .prose .l2-cap{font-size:15px;line-height:1.6;color:var(--subtle,#9A9A9A);margin-top:0;margin-bottom:12px}
+.blog .prose .l2-cap a{color:inherit}
+.blog .l2-tw{overflow-x:auto;margin:28px 0}
+.blog .l2-tw table{border-collapse:collapse;width:100%;min-width:600px;font-size:16px;line-height:1.6}
+.blog .l2-tw th{font-family:var(--font-mono);font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule-strong)}
+.blog .l2-tw td{padding:14px;border-bottom:1px solid var(--rule);vertical-align:top;color:#D6D6D6}
+.blog .l2-tw td:first-child{color:var(--text);font-weight:500;width:24%}
+
+/* SVG text and shapes */
+.l2-fig .l2-bg{fill:#171717}
+.l2-fig .l2-eb{font:500 15px 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;fill:#E8703A}
+.l2-fig .l2-h{font:600 28px 'Hanken Grotesk',system-ui,sans-serif;fill:#EEEEEE}
+.l2-fig .l2-t{font:600 19px 'Hanken Grotesk',system-ui,sans-serif;fill:#EEEEEE}
+.l2-fig .l2-s{font:400 16px 'Hanken Grotesk',system-ui,sans-serif;fill:#C4C4C4}
+.l2-fig .l2-sm{font:400 15px 'Hanken Grotesk',system-ui,sans-serif;fill:#B0B0B0}
+.l2-fig .l2-m{font:400 14px 'DM Mono',ui-monospace,monospace;fill:#C4C4C4}
+.l2-fig .l2-ml{font:500 13px 'DM Mono',ui-monospace,monospace;letter-spacing:.06em;fill:#A8A8A8}
+.l2-fig .l2-mw{font:400 15px 'DM Mono',ui-monospace,monospace;fill:#EEEEEE}
+.l2-fig .l2-mo{font:500 14px 'DM Mono',ui-monospace,monospace;fill:#F07A44}
+.l2-fig .l2-mg{font:500 14px 'DM Mono',ui-monospace,monospace;fill:#8CC7A9}
+.l2-fig .l2-big{font:600 44px 'Hanken Grotesk',system-ui,sans-serif}
+.l2-fig .l2-card{fill:#1E1E1E;stroke:#313131;stroke-width:1}
+.l2-fig .l2-chip{fill:#252525;stroke:#3A3A3A;stroke-width:1}
+.l2-fig .l2-hot{fill:rgba(232,112,58,.10);stroke:#E8703A;stroke-width:1.5}
+.l2-fig .l2-ok{fill:rgba(140,199,169,.08);stroke:#8CC7A9;stroke-width:1.5}
+.l2-fig .l2-ln{stroke:#4A4A4A;stroke-width:1.5;fill:none}
+.l2-fig .l2-lo{stroke:#E8703A;stroke-width:2;fill:none}
+.l2-fig .l2-rule{stroke:#262626;stroke-width:1}
+
+/* Controls and tooltips under the figures; without script every step shows, as in a still picture */
+.blog .l2-fctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px 16px;border-top:1px solid #2A2A2A;background:#171717;position:sticky;left:0}
+.blog .l2-hint{font-size:15px;color:var(--muted)}
+.blog .l2-hint strong{color:var(--text);font-weight:500}
+.blog .l2-tp{display:none}
+@media (hover:none){.blog .l2-hv{display:none}.blog .l2-tp{display:inline}}
+#f4t{min-height:3em}
+.l2-fig .l2-f1step,.l2-fig .l2-f1a,.l2-fig .l2-f3half,.l2-fig .l2-v4{transition:opacity .4s ease}
+.l2-fig .l2-dim{opacity:.22}
+.l2-fig .l2-hit{fill:transparent;pointer-events:all}
+.l2-fig .l2-tipt{cursor:help;outline:none}
+.l2-fig .l2-tipt.l2-on>rect:first-child{stroke:#F2F2F2}
+.l2-fig #f2mark.l2-on>rect:first-child{fill:#FF8A55}
+.l2-fig .l2-f1step,.l2-fig .l2-f3half,.l2-fig .l2-vstage{cursor:pointer;outline:none}
+.l2-fig .l2-f1step:focus-visible>rect.l2-card,.l2-fig .l2-f3half:focus-visible>rect.l2-hit,.l2-fig .l2-vstage:focus-visible>rect:first-child{stroke:#E8703A;stroke-width:2}
+.blog .l2-tip{position:absolute;z-index:2;max-width:320px;padding:12px 14px;background:#262626;border:1px solid #444;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:15px;line-height:1.5;color:var(--text);pointer-events:none;transform:translate(-50%,calc(-100% - 10px))}
+.blog .l2-tip.l2-below{transform:translate(-50%,12px)}
+.l2-live .l2-f1on .l2-fade{animation:l2-fadeout 1.1s .25s ease both}
+.l2-live .l2-f1on .l2-draw{stroke-dasharray:1;animation:l2-draw .8s .35s ease both}
+.l2-live .l2-f3on .l2-bar{stroke-dasharray:1;animation:l2-draw .9s ease both}
+.l2-live .l2-f3on .l2-bar+text,.l2-live .l2-f3on .l2-bar+line+text{animation:l2-fadein .4s .8s ease both}
+@keyframes l2-fadeout{from{opacity:1}to{opacity:.28}}
+@keyframes l2-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes l2-fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.l2-fig .l2-f1step,.l2-fig .l2-f1a,.l2-fig .l2-f3half,.l2-fig .l2-v4{transition:none}.l2-live .l2-f1on .l2-fade,.l2-live .l2-f1on .l2-draw,.l2-live .l2-f3on .l2-bar,.l2-live .l2-f3on .l2-bar+text,.l2-live .l2-f3on .l2-bar+line+text{animation:none}}
+
+/* ---------- "Request early access" box at the end of every post: the same design as the "Questions about this post?" box ---------- */
+.blog .endcta{max-width:720px;margin:72px 0 0;padding:32px 32px 30px;border:1px solid rgba(var(--model-rgb),.3);border-radius:2px;background:radial-gradient(90% 80% at 0% 0%,rgba(232,201,160,.12),transparent 60%),var(--surface)}
+.blog .endcta__t{font-size:clamp(22px,2vw,26px);font-weight:500;line-height:1.25;letter-spacing:-.01em;color:var(--text);margin:0 0 12px}
+.blog .endcta__d{font-size:17px;line-height:1.65;color:var(--muted);margin:0 0 24px}
+.blog .endcta__b{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.blog .endcta__b .btn{justify-content:center}
+.blog .endcta__alt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--rule-strong);font-size:14px;font-weight:500;color:var(--text);transition:box-shadow .25s,background .25s}
+.blog .endcta__alt:hover{background:#1d1d1d;box-shadow:inset 0 0 0 1px rgba(var(--model-rgb),.5)}
+.blog .endcta__alt:focus-visible{outline:2px solid var(--model);outline-offset:3px}
+.blog .endcta__m{font-size:14px;color:var(--subtle);margin:16px 0 0}
+@media (max-width:599px){.blog .endcta{padding:24px 20px}.blog .endcta__b > *{flex:1 1 100%}}
+
+

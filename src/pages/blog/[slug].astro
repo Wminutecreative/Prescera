@@ -5,7 +5,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AiSummary from "../../components/blog/AiSummary.astro";
 import { render } from "astro:content";
-import { BLOG_CATEGORIES, blogOn } from "../../data/site";
+import { Image } from "astro:assets";
+/* the 600 weight is used by the figures inside some posts */
+import "@fontsource/hanken-grotesk/600.css";
+import { BLOG_CATEGORIES, blogOn, SLACK_URL } from "../../data/site";
 import { getPosts, type Post, longDate, isoDate, readTime } from "../../data/blog";
 import "../../styles/blog.css";
 
@@ -20,6 +23,7 @@ const d = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2).map((h, i) => ({ ...h, n: String(i + 1).padStart(2, "0") }));
 const url = new URL(`/blog/${post.id}`, Astro.site).href;
+const ctaText = d.ctaText || "Request early access to Prescera and be among the first teams to use it. If you work on security research, you can also join our Slack community to talk through findings like this one with the researchers behind them.";
 const kind = d.label?.toLowerCase().startsWith("report") ? "report" : "post";
 const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${longDate(d.date)}. ${url.replace(/^https?:\/\/(www\.)?/, "")}`;
 ---
@@ -41,11 +45,6 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
             <h1 id="h-post">{d.title}</h1>
             <p class="rhead__abs">{d.abstract ?? d.description}</p>
           </div>
-          {d.facts.length > 0 && (
-            <aside class="rhead__side">
-              <dl class="ledger">{d.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
-            </aside>
-          )}
         </div>
       </div>
     </section>
@@ -61,12 +60,6 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
                 <div class="toc" data-toc>{toc.map((h) => <a href={`#${h.slug}`}><span>{h.n}</span>{h.text}</a>)}</div>
               </nav>
             )}
-            <div class="rcta">
-              <p class="rcta__t">Questions about this {kind}?</p>
-              <p class="rcta__d">Ask about the method, the network or the models we tested. A founder replies by email.</p>
-              <a class="btn btn--sm rcta__b" href="/#briefing">Request access <i aria-hidden="true">→</i></a>
-              <p class="rcta__m">We use your details only to reply.</p>
-            </div>
           </div>
         </aside>
 
@@ -80,6 +73,7 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
           )}
 
           <div class="prose" data-prose>
+            {d.cover && <Image class="phero" src={d.cover} alt={d.coverAlt} widths={[720, 1080, 1440]} sizes="(max-width: 767px) 100vw, 720px" loading="eager" />}
             <Content />
             {d.cite && (
               <div class="cite">
@@ -89,6 +83,16 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
             )}
           </div>
 
+          <section class="endcta" aria-labelledby="h-endcta">
+            <h2 id="h-endcta" class="endcta__t">Request early access to Prescera</h2>
+            <p class="endcta__d">{ctaText}</p>
+            <p class="endcta__b">
+              <a class="btn btn--sm" href="/#briefing">Request access <i aria-hidden="true">→</i></a>
+              <a class="endcta__alt" href={SLACK_URL} {...(SLACK_URL.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>Join the Slack community</a>
+            </p>
+            <p class="endcta__m">We use your details only to reply.</p>
+          </section>
+
           <div class="mcta"><div class="rcta">
             <p class="rcta__t">Questions about this {kind}?</p>
             <p class="rcta__d">Ask about the method, the network or the models we tested. A founder replies by email.</p>
@@ -96,6 +100,7 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
             <p class="rcta__m">We use your details only to reply.</p>
           </div></div>
         </article>
+
       </div>
     </div>
   </div>

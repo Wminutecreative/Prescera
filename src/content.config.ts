@@ -30,11 +30,11 @@ const team = defineCollection({
     }),
 });
 
-/* blog: one Markdown file per post in src/content/blog/. The file name is the address: report-001.md → /blog/report-001.
-   Raw HTML is allowed in the body for figures, notes and equations (see report-001.md for every block the design has). */
+/* blog: one Markdown file per post in src/content/blog/. The file name is the address: bluetooth-bug-linux-kernel.md → /blog/bluetooth-bug-linux-kernel.
+   Raw HTML is allowed in the body for figures, notes and equations (bluetooth-bug-linux-kernel.md has inline SVG figures; report-001.md, in the git history, had every block the original design has). */
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     /* one line under the title on cards, and the page's meta description */
     description: z.string(),
@@ -47,6 +47,9 @@ const blog = defineCollection({
     /* minutes; worked out from the word count when left empty */
     readTime: z.number().optional(),
     art: z.enum(BLOG_ART).default("attack6"),
+    /* optional cover picture (in src/assets/blog/): shown on the card instead of the drawing, and at the top of the post */
+    cover: image().optional(),
+    coverAlt: z.string().default(""),
     /* pin to the big card at the top of the listing (otherwise the newest post is used) */
     featured: z.boolean().default(false),
     /* key facts in the box beside the title, e.g. Network: Nilgiri */
@@ -55,6 +58,8 @@ const blog = defineCollection({
     math: z.boolean().default(false),
     /* show the "Cite this" block at the end */
     cite: z.boolean().default(false),
+    /* the text in the "Request early access" box at the end of the post; leave empty for the general text */
+    ctaText: z.string().default(""),
     /* listed on the blog with a "Coming soon" tag, but no page yet (the post isn't written) */
     soon: z.boolean().default(false),
     /* drafts show in `npm run dev` only, never on the live site */

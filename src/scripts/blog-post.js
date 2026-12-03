@@ -113,3 +113,113 @@ if (root) {
     try { navigator.clipboard.writeText($("[data-cite]", root).textContent).then(done, done); } catch (e) { done(); }
   });
 }
+
+/* ---------- Inline SVG figures (the Bluetooth post): hovering, focusing or tapping a part lights it and dims the rest.
+   Each block runs only when its figure is on the page. Without script every part shows, as in a still picture. ---------- */
+if (root && $(".l2-fig", root)) {
+  const byId = (id) => D.getElementById(id);
+  const touch = () => matchMedia("(hover:none)").matches;
+  const raf2 = (f) => requestAnimationFrame(() => requestAnimationFrame(f));
+  root.classList.add("l2-live");
+  const reveal = (id) => { const c = byId(id); if (c) c.hidden = false; };
+
+  /* a set of parts where one is lit at a time; leaving the figure shows them all again */
+  function hoverGroup(parts, onCls, extra) {
+    let active = null;
+    function set(p) {
+      if (p === active) return;
+      active = p;
+      parts.forEach((g) => { g.classList.toggle("l2-dim", !!p && g !== p); g.classList.remove(onCls); });
+      if (extra) extra(p);
+      if (p) raf2(() => p.classList.add(onCls));
+    }
+    parts.forEach((g) => {
+      g.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") set(g); });
+      g.addEventListener("focus", () => set(g));
+      g.addEventListener("click", () => set(active === g && touch() ? null : g));
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); active = null; set(g); } });
+    });
+    const svg = parts[0].ownerSVGElement;
+    svg.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") set(null); });
+    svg.addEventListener("focusout", (e) => { if (!svg.contains(e.relatedTarget)) set(null); });
+  }
+
+  /* Figure 1: the three steps */
+  const st = ["f1s1", "f1s2", "f1s3"].map(byId);
+  if (st.every(Boolean)) {
+    const ar = ["f1a1", "f1a2"].map(byId);
+    hoverGroup(st, "l2-f1on", (p) => { const i = st.indexOf(p); ar.forEach((a, k) => a && a.classList.toggle("l2-dim", !!p && k !== i - 1)); });
+    reveal("f1c");
+  }
+
+  /* Figure 3: before and after the patch */
+  const hv = ["f3b", "f3a"].map(byId);
+  if (hv.every(Boolean)) { hoverGroup(hv, "l2-f3on"); reveal("f3c"); }
+
+  /* Figure 2: tooltips on the mark, the runs and the counts */
+  const tip = byId("f2tip");
+  if (tip) {
+    const w = tip.parentElement, sv = $("svg", w);
+    let cur = null;
+    const show = (t) => {
+      if (cur) cur.classList.remove("l2-on");
+      cur = t;
+      if (!t) { tip.hidden = true; return; }
+      t.classList.add("l2-on");
+      tip.textContent = t.dataset.tip;
+      tip.hidden = false;
+      const r = t.getBoundingClientRect(), Wr = w.getBoundingClientRect();
+      const half = Math.min(160, tip.offsetWidth / 2);
+      let x = r.left - Wr.left + w.scrollLeft + r.width / 2;
+      x = Math.max(w.scrollLeft + half + 8, Math.min(x, w.scrollLeft + w.clientWidth - half - 8));
+      const below = "below" in t.dataset;
+      tip.style.left = x + "px";
+      tip.classList.toggle("l2-below", below);
+      tip.style.top = (below ? r.bottom : r.top) - Wr.top + "px";
+    };
+    const pick = (e) => e.target.closest && e.target.closest("[data-tip]");
+    sv.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") { const t = pick(e); if (t !== cur) show(t); } });
+    sv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") show(null); });
+    sv.addEventListener("click", (e) => { const t = pick(e); show(t === cur ? null : t); });
+    sv.addEventListener("focusin", (e) => show(pick(e)));
+    sv.addEventListener("focusout", (e) => { if (!sv.contains(e.relatedTarget)) show(null); });
+    reveal("f2c");
+  }
+
+  /* Figure 4: hovering a stage lights its path and explains it */
+  const txt = byId("f4t");
+  const stages = $$(".l2-vstage", root);
+  if (txt && stages.length) {
+    const P = {
+      "v-st": ["v-st", "v-a1", "v-hy", "v-a2", "v-dv", "v-a3", "v-fi", "v-pv", "v-a4", "v-po"],
+      "v-hy": ["v-hy", "v-a2", "v-dv", "v-a3", "v-fi", "v-pv", "v-a4", "v-po"],
+      "v-dv": ["v-dv", "v-a3", "v-fi", "v-pv", "v-mm", "v-re"],
+      "v-pv": ["v-pv", "v-a4", "v-po"],
+      "v-po": ["v-po"],
+      "v-re": ["v-re", "v-rv", "v-hy", "v-dl", "v-vf"],
+      "v-vf": ["v-vf", "v-dl", "v-re"],
+    };
+    const all = $$(".l2-v4", root);
+    const idle = (touch() ? "Tap" : "Hover over") + " a stage to see what it does and where it leads.";
+    let act = null;
+    const set = (g) => {
+      act = g;
+      const on = g ? P[g.id] : null;
+      all.forEach((e) => e.classList.toggle("l2-dim", !!on && !on.includes(e.id)));
+      if (!g) { txt.textContent = idle; return; }
+      const nm = D.createElement("strong");
+      nm.textContent = $$("text.l2-t", g).map((t) => t.textContent.trim()).join(" ");
+      txt.replaceChildren(nm, D.createTextNode(" · " + g.dataset.x));
+    };
+    stages.forEach((g) => {
+      g.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") set(g); });
+      g.addEventListener("focus", () => set(g));
+      g.addEventListener("click", () => set(act === g && touch() ? null : g));
+    });
+    const sv = stages[0].ownerSVGElement;
+    sv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") set(null); });
+    sv.addEventListener("focusout", (e) => { if (!sv.contains(e.relatedTarget)) set(null); });
+    set(null);
+    reveal("f4c");
+  }
+}

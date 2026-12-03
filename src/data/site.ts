@@ -4,8 +4,11 @@ export interface NavLink { label: string; href: string; soon?: boolean }
 
 /* The blog is hidden for now: false takes it out of the nav and footer and stops /blog being built on the live site.
    The pages and posts are all kept; set this to true to show the blog again (locally and on the live site). */
-export const SHOW_BLOG = false;
+export const SHOW_BLOG = true;
 export const blogOn = SHOW_BLOG;
+
+/* the Slack community invite, used by the box at the end of every blog post. Put the invite link here. */
+export const SLACK_URL = "#";
 
 /* Links are root-relative so they work from every page. */
 export const NAV_LINKS: NavLink[] = [

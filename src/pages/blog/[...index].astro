@@ -14,10 +14,15 @@ export function getStaticPaths() {
 }
 
 const posts = await getPosts();
+/* The listing shows one grid of cards (three across). GRID_FILL repeats posts to fill the grid while there are only a few (0 = each post once).
+   SHOW_FEATURED = true brings back the big featured card. */
+const GRID_FILL = 0;
+const SHOW_FEATURED = false;
+const gridPosts = posts.length && posts.length < GRID_FILL ? Array.from({ length: GRID_FILL }, (_, i) => posts[i % posts.length]) : posts;
 /* featured: the pinned post (or the newest), then the two newest after it */
 const lead = posts.find((p) => p.data.featured && !p.data.soon) ?? posts.find((p) => !p.data.soon) ?? posts[0];
 const side = posts.filter((p) => p !== lead).slice(0, 2);
-const featured = [lead, ...side].filter(Boolean).map((p) => p.id);
+const featured = SHOW_FEATURED ? [lead, ...side].filter(Boolean).map((p) => p.id) : [];
 const counts = Object.fromEntries(Object.keys(BLOG_CATEGORIES).map((k) => [k, posts.filter((p) => p.data.category === k).length]));
 /* only offer the categories that have posts */
 const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => counts[k] > 0);
@@ -41,7 +46,7 @@ const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => counts[k] > 0);
               <kbd aria-hidden="true">/</kbd>
               <button type="button" class="search__x" aria-label="Clear search" data-clear hidden>×</button>
             </label>
-            <p class="tries"><span>Try</span><button type="button" data-try="Nilgiri">Nilgiri</button><button type="button" data-try="alerts">Alerts</button><button type="button" data-try="limits">Limits</button></p>
+            <p class="tries"><span>Try</span><button type="button" data-try="Bluetooth">Bluetooth</button><button type="button" data-try="kernel">Kernel</button><button type="button" data-try="L2CAP">L2CAP</button></p>
           </div>
         </div>
       </div>
@@ -63,7 +68,7 @@ const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => counts[k] > 0);
       </div>
 
       <!-- 3. Featured (shown when browsing All with no search) -->
-      {lead && (
+      {SHOW_FEATURED && lead && (
         <div class={`wrap feat${side.length ? "" : " feat--solo"}`} data-featwrap>
           <h2 class="sr">Featured posts</h2>
           <div class="feat__grid">
@@ -77,7 +82,7 @@ const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => counts[k] > 0);
       <div class="wrap" data-listwrap>
         <div class="list__head"><h2 class="list__h" data-listh>All posts</h2><p class="list__count" aria-live="polite" data-count></p></div>
         <div class="cards" data-cards>
-          {posts.map((p) => <BlogCard post={p} grid />)}
+          {gridPosts.map((p) => <BlogCard post={p} grid />)}
         </div>
         <div class="empty" data-empty hidden>
           <p class="empty__t">Nothing matches that search.</p>
