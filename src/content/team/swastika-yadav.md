@@ -3,7 +3,7 @@ name: Swastika Yadav
 role: "Developer Relations Engineer"
 group: Leadership
 photo: ../../assets/team/swastika-yadav.jpg
-order: 80
+order: 70
 summary: "Leading developer relations, content and storytelling. Loves mountains and gardening."
 linkedin: "https://www.linkedin.com/in/swastika15/"
 scholar: ""

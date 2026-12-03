@@ -3,7 +3,7 @@ name: Raghav Bhaskar
 role: "Cryptography & Privacy Researcher"
 group: Research
 photo: ../../assets/team/raghav-bhaskar.jpg
-order: 40
+order: 50
 summary: "Working on provable security of digital signatures, Blockchain protocols and differential privacy. Ex- Microsoft Research, CSIRO Australia, British Telecom labs. Phd: INRIA France, BTech+MTech: IIT Delhi. Loves hiking and badminton."
 linkedin: "https://www.linkedin.com/in/raghav-bhaskar/"
 scholar: "https://scholar.google.com/citations?user=-zlRjYcAAAAJ"

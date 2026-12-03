@@ -3,9 +3,9 @@
 export interface NavLink { label: string; href: string; soon?: boolean }
 
 /* The blog is hidden for now: false takes it out of the nav and footer and stops /blog being built on the live site.
-   The pages and posts are all kept (and still work in `npm run dev`); set this to true to publish the blog. */
+   The pages and posts are all kept; set this to true to show the blog again (locally and on the live site). */
 export const SHOW_BLOG = false;
-export const blogOn = SHOW_BLOG || import.meta.env.DEV;
+export const blogOn = SHOW_BLOG;
 
 /* Links are root-relative so they work from every page. */
 export const NAV_LINKS: NavLink[] = [

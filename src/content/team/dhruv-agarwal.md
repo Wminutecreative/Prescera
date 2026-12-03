@@ -2,7 +2,7 @@
 name: Dhruv Agarwal
 role: "Continual Learning & Search Researcher"
 group: Research
-order: 90
+order: 120
 summary: "Working on AI models and systems for search and discovery. PhD: UMass Amherst, Research: Ai2, AWS AI, IBM Research, and Oracle Labs. Loves to sing, play badminton, try new food, and travel."
 linkedin: "https://www.linkedin.com/in/dhdhagar/"
 scholar: "https://scholar.google.com/citations?user=7-AxhB4AAAAJ"
