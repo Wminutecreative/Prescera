@@ -3,7 +3,7 @@ name: Ashutosh Srivastava
 role: "RL post training Research Engineer"
 group: Research
 photo: ../../assets/team/ashutosh-srivastava.png
-order: 90
+order: 60
 summary: "Working on adapting a knowledge graph of real-world vulnerabilities for language model reasoning and post training. Ex-Adobe. Enjoys board games, traveling, and making music and playing guitar."
 linkedin: "https://www.linkedin.com/in/ashutosh-srivastava-1bbb0a223/"
 scholar: "https://scholar.google.com/citations?user=Oa5hGYgAAAAJ"

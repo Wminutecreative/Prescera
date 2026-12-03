@@ -3,7 +3,7 @@ name: Sarang Galada
 role: "Confidential AI Research Engineer"
 group: Research
 photo: ../../assets/team/sarang-galada.png
-order: 80
+order: 70
 summary: "Working on confidential computing for AI, with a broader interest in entrepreneurship. Loves spending time in nature and wishes he could play more sports."
 linkedin: "https://www.linkedin.com/in/saranggalada/"
 scholar: "https://scholar.google.com/citations?user=fFqMxWIAAAAJ"
