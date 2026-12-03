@@ -316,19 +316,22 @@
         mbar = $("[data-mbar]"),
         heroEl = $(".hero"),
         briefEl = $("#briefing");
-    menuB.addEventListener("click", function() {
-        var o = menuB.getAttribute("aria-expanded") !== "true";
-        menuB.setAttribute("aria-expanded", o ? "true" : "false");
-        menuB.setAttribute("aria-label", o ? "Close menu" : "Open menu");
-        mm.hidden = !o;
-    });
-    $$("a", mm).forEach(function(a) { a.addEventListener("click", function() { if (!a.hasAttribute("data-soon")) menuB.click(); }); });
-    D.addEventListener("keydown", function(e) {
-        if (e.key === "Escape" && menuB.getAttribute("aria-expanded") === "true") {
-            menuB.click();
-            menuB.focus();
-        }
-    });
+    /* the menu button is commented out in Header.astro for now; skip the menu when it isn't on the page */
+    if (menuB && mm) {
+        menuB.addEventListener("click", function() {
+            var o = menuB.getAttribute("aria-expanded") !== "true";
+            menuB.setAttribute("aria-expanded", o ? "true" : "false");
+            menuB.setAttribute("aria-label", o ? "Close menu" : "Open menu");
+            mm.hidden = !o;
+        });
+        $$("a", mm).forEach(function(a) { a.addEventListener("click", function() { if (!a.hasAttribute("data-soon")) menuB.click(); }); });
+        D.addEventListener("keydown", function(e) {
+            if (e.key === "Escape" && menuB.getAttribute("aria-expanded") === "true") {
+                menuB.click();
+                menuB.focus();
+            }
+        });
+    }
     var heroOut = false,
         briefIn = false;
     if (mbar) {
