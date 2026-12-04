@@ -585,3 +585,8 @@ html.no-motion .blog .card:hover{transform:none!important}
 }
 /* the top picture starts level with the "Summarise with AI" box */
 .blog .prose > .phero{margin-top:0}
+
+/* the "Try" search suggestions are hidden for now: remove `hidden` from <p class="tries"> in src/pages/blog/[...index].astro to bring them back */
+.blog .tries[hidden]{display:none}
+/* with the "Try" row hidden, the search box sits centred against the title and intro (wide screens) */
+@media (min-width:992px){.blog .lhead__in{align-items:center}}
