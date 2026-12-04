@@ -52,8 +52,9 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
     <div class="wrap">
       <div class="rbody">
         <aside class="rrail" aria-label={`In this ${kind}`}>
-          <AiSummary url={url} kind={kind} />
+          <!-- the summary and the contents stay in view together as the post scrolls -->
           <div class="rrail__in">
+            <AiSummary url={url} kind={kind} />
             {toc.length > 1 && (
               <nav>
                 <p class="toc__h">In this {kind}</p>

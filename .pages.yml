@@ -63,7 +63,7 @@ content:
         options:
           # keep in sync with BLOG_CATEGORIES in src/data/site.ts
           values:
-            - { value: results, label: Test results }
+            - { value: research, label: Research }
             - { value: method, label: How we test }
             - { value: defence, label: Defending networks }
             - { value: notes, label: Notes }

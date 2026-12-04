@@ -3,7 +3,7 @@ title: "Finding and fixing a Bluetooth bug in the Linux kernel"
 description: "We found and fixed a use-after-free read in the Linux kernel's Bluetooth L2CAP receive path. The fix is in Linux 7.4-rc4."
 abstract: "Our team found and fixed a use-after-free read in the Linux kernel's Bluetooth L2CAP receive path. Here is how L2CAP held on to a buffer after handing it off, how we verified the failure, and how our patch fixed it."
 date: 2026-12-03
-category: results
+category: research
 readTime: 10
 featured: true
 cover: ../../assets/blog/bluetooth-bug-linux-kernel.png

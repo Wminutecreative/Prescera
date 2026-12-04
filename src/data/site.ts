@@ -39,8 +39,8 @@ export const BLOG = {
 };
 
 /* Blog categories, in filter order. The key is what a post's `category` field holds; keep in sync with .pages.yml.
-   Colour: results = orange (attackers), method = sand (how we test), defence = steel, notes = white. */
-export const BLOG_CATEGORIES = { results: "Test results", method: "How we test", defence: "Defending networks", notes: "Notes" } as const;
+   Colour: research = orange, method = sand (how we test), defence = steel, notes = white. */
+export const BLOG_CATEGORIES = { research: "Research", method: "How we test", defence: "Defending networks", notes: "Notes" } as const;
 export type BlogCategory = keyof typeof BLOG_CATEGORIES;
 
 /* Cover drawings a post can use (src/scripts/blog-covers.js draws each one; no image files needed). */
