@@ -1,8 +1,9 @@
-/* Content collections, edited by hand or through Pages CMS (see .pages.yml).
-   - blog: one Markdown file per post in src/content/blog/.
-   - team: one Markdown file per person in src/content/team/. Photos live in src/assets/team/ and are optimised at build. */
+/* Content collections.
+   - blog: written in Sanity (the Studio is in studio/) and read at build time by src/lib/sanity.ts.
+   - team: edited by hand or through Pages CMS (see .pages.yml): one Markdown file per person in src/content/team/. Photos live in src/assets/team/ and are optimised at build. */
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { sanityPosts } from "./lib/sanity";
 import { TEAM_GROUPS, BLOG_CATEGORIES, BLOG_ART } from "./data/site";
 
 const team = defineCollection({
@@ -30,11 +31,11 @@ const team = defineCollection({
     }),
 });
 
-/* blog: one Markdown file per post in src/content/blog/. The file name is the address: bluetooth-bug-linux-kernel.md → /blog/bluetooth-bug-linux-kernel.
-   Raw HTML is allowed in the body for figures, notes and equations (bluetooth-bug-linux-kernel.md has inline SVG figures; report-001.md, in the git history, had every block the original design has). */
+/* blog: posts from Sanity. The slug is the address: proof-by-exploit → /blog/proof-by-exploit.
+   The fields match the post type in studio/schemaTypes/post.ts; the body arrives as Markdown (src/lib/portable-text.ts). */
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: ({ image }) => z.object({
+  loader: sanityPosts(),
+  schema: z.object({
     title: z.string(),
     /* one line under the title on cards, and the page's meta description */
     description: z.string(),
@@ -47,8 +48,8 @@ const blog = defineCollection({
     /* minutes; worked out from the word count when left empty */
     readTime: z.number().optional(),
     art: z.enum(BLOG_ART).default("attack6"),
-    /* optional cover picture (in src/assets/blog/): shown on the card instead of the drawing, and at the top of the post */
-    cover: image().optional(),
+    /* optional cover picture on Sanity's image CDN: shown on the card instead of the drawing, and at the top of the post */
+    cover: z.object({ url: z.string().url(), width: z.number(), height: z.number() }).optional(),
     coverAlt: z.string().default(""),
     /* pin to the big card at the top of the listing (otherwise the newest post is used) */
     featured: z.boolean().default(false),
@@ -62,7 +63,7 @@ const blog = defineCollection({
     ctaText: z.string().default(""),
     /* listed on the blog with a "Coming soon" tag, but no page yet (the post isn't written) */
     soon: z.boolean().default(false),
-    /* drafts show in `npm run dev` only, never on the live site */
+    /* kept for the helpers in src/data/blog.ts; unpublished Sanity drafts never reach the site */
     draft: z.boolean().default(false),
   }),
 });

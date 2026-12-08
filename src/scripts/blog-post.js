@@ -7,6 +7,7 @@
      <div class="ridge" data-ridge data-head="18.3" data-total="32">…  the ridge trace (see report-001.md)
    ===================================================================== */
 import { $, $$, still } from "./blog-page.js";
+import PC from "./blog-covers.js";
 
 const W = window, D = document;
 const root = $("[data-blog-post]");
@@ -223,3 +224,6 @@ if (root && $(".l2-fig", root)) {
     reveal("f4c");
   }
 }
+
+/* The top picture of a post without a cover photo: the same drawing as its card on the listing (src/scripts/blog-covers.js). */
+if (root) PC.all(root);

@@ -1,0 +1,28 @@
+<div class="l2-figwrap"><svg class="l2-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-label="An unprivileged process, uid 65534 in its own user and network namespace, sets up a TAP interface, a VRF device, an SRv6 End.DT4 route and an inbound IPsec SA, then sends one packet. In the kernel, SRv6 decapsulation sets mac_header to 0xffff but leaves mac_len at 14, VRF receive does not rebuild the header, and the IPsec tunnel writes 2 bytes 65,547 bytes past the start of the packet buffer, into another object.">
+<rect class="l2-bg" width="1200" height="780"/>
+<text class="l2-eb" x="56" y="62">FIGURE 5 · IPSEC VULNERABILITY</text>
+<text class="l2-h" x="56" y="104">How an attacker can write into kernel memory through the IPsec tunnel</text>
+<line class="l2-rule" x1="56" y1="130" x2="1144" y2="130"/>
+<rect x="0" y="146" width="1200" height="226" fill="rgba(255,255,255,.025)"/><text class="l2-ml" x="56" y="178">USER SPACE · ANYONE CAN RUN THIS</text>
+<rect class="l2-card" x="56" y="198" width="340" height="132" rx="12"/><text class="l2-t" x="80" y="238">Unprivileged process</text><text class="l2-s" x="80" y="270">uid 65534 (nobody), in its own</text><text class="l2-s" x="80" y="294">user and network namespace</text>
+<rect class="l2-chip" x="440" y="206" width="184" height="46" rx="23"/><text class="l2-m" x="532" y="234" text-anchor="middle">TAP interface</text>
+<rect class="l2-chip" x="636" y="206" width="184" height="46" rx="23"/><text class="l2-m" x="728" y="234" text-anchor="middle">VRF device</text>
+<rect class="l2-chip" x="440" y="270" width="184" height="46" rx="23"/><text class="l2-m" x="532" y="298" text-anchor="middle">SRv6 End.DT4 route</text>
+<rect class="l2-chip" x="636" y="270" width="184" height="46" rx="23"/><text class="l2-m" x="728" y="298" text-anchor="middle">inbound IPsec SA</text>
+<path d="M404 264 L430 264" stroke="#6A6A6A" stroke-width="1.5" fill="none"/><path d="M424 258 L430 264 L424 270" stroke="#6A6A6A" stroke-width="1.5" fill="none"/>
+<path d="M830 264 L858 264" stroke="#6A6A6A" stroke-width="1.5" fill="none"/><path d="M852 258 L858 264 L852 270" stroke="#6A6A6A" stroke-width="1.5" fill="none"/>
+<rect class="l2-hot" x="866" y="220" width="278" height="88" rx="12"/><text class="l2-t" x="1005" y="271" text-anchor="middle">sends one packet</text>
+<line x1="0" y1="372" x2="1200" y2="372" stroke="#E8703A" stroke-width="1.5" stroke-dasharray="6 6"/><text class="l2-ml" x="56" y="404">KERNEL SPACE · TRUSTED MEMORY</text>
+<path d="M1005 308 L1005 424" stroke="#E8703A" stroke-width="2" fill="none"/><path d="M999 418 L1005 424 L1011 418" stroke="#E8703A" stroke-width="2" fill="none"/>
+<rect class="l2-hot" x="56" y="430" width="330" height="110" rx="12"/><text class="l2-t" x="80" y="472"><tspan class="l2-mo" style="font-size:17px">3</tspan>  IPsec tunnel</text><text class="l2-mo" x="80" y="508">writes 2 bytes</text>
+<rect class="l2-card" x="420" y="430" width="340" height="110" rx="12"/><text class="l2-t" x="444" y="472"><tspan class="l2-mo" style="font-size:17px">2</tspan>  VRF receive</text><text class="l2-m" x="444" y="508">no sniffer, header not rebuilt</text>
+<rect class="l2-card" x="794" y="430" width="350" height="110" rx="12"/><text class="l2-t" x="818" y="472"><tspan class="l2-mo" style="font-size:17px">1</tspan>  SRv6 decapsulation</text><text class="l2-m" x="818" y="508">mac_header = 0xffff, mac_len = 14</text>
+<path d="M792 485 L768 485" stroke="#6A6A6A" stroke-width="1.5" fill="none"/><path d="M774 479 L768 485 L774 491" stroke="#6A6A6A" stroke-width="1.5" fill="none"/>
+<path d="M418 485 L394 485" stroke="#6A6A6A" stroke-width="1.5" fill="none"/><path d="M400 479 L394 485 L400 491" stroke="#6A6A6A" stroke-width="1.5" fill="none"/>
+<text class="l2-ml" x="56" y="590">KERNEL MEMORY</text><rect x="56" y="604" width="1088" height="62" rx="10" fill="#1A1A1A" stroke="#3A3A3A"/>
+<line x1="296" y1="604" x2="296" y2="666" stroke="#2A2A2A"/><line x1="374" y1="604" x2="374" y2="666" stroke="#2A2A2A"/><line x1="452" y1="604" x2="452" y2="666" stroke="#2A2A2A"/><line x1="530" y1="604" x2="530" y2="666" stroke="#2A2A2A"/><line x1="608" y1="604" x2="608" y2="666" stroke="#2A2A2A"/><line x1="686" y1="604" x2="686" y2="666" stroke="#2A2A2A"/><line x1="764" y1="604" x2="764" y2="666" stroke="#2A2A2A"/><line x1="842" y1="604" x2="842" y2="666" stroke="#2A2A2A"/><line x1="920" y1="604" x2="920" y2="666" stroke="#2A2A2A"/><line x1="998" y1="604" x2="998" y2="666" stroke="#2A2A2A"/>
+<rect class="l2-chip" x="56" y="604" width="190" height="62" rx="10"/><text style="fill:#EEEEEE" class="l2-m" x="151" y="640" text-anchor="middle">packet</text>
+<rect class="l2-hot" x="988" y="604" width="156" height="62" rx="10"/><text class="l2-mo" x="1066" y="640" text-anchor="middle">other object</text>
+<path d="M220 542 C260 590 700 560 1048 598" stroke="#E8703A" stroke-width="2" fill="none" stroke-dasharray="6 6"/><path d="M1038 590 L1050 599 L1037 605" stroke="#E8703A" stroke-width="2" fill="none"/>
+<text class="l2-t" x="600" y="718" text-anchor="middle">+65,547 bytes (16 pages) past the start of the packet buffer</text><text class="l2-sm" x="600" y="748" text-anchor="middle">In our tests, the 2 bytes landed in a zswap record on Linux 7.3.1 and in a free page on 7.4-rc3.</text>
+</svg></div>

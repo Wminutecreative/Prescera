@@ -1,15 +1,15 @@
 ---
 /* BLOG · post page. The design from the review file "Prescera Labs - All Pages Draft V1 (22-10-26)" (blog page, report view),
-   on the live site's nav, footer and mobile bar. One page per file in src/content/blog; the file name is the address.
+   on the live site's nav, footer and mobile bar. One page per post in Sanity (see src/lib/sanity.ts); the slug is the address.
    The contents list is built from the post's ## headings, numbered 01, 02... in order. */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AiSummary from "../../components/blog/AiSummary.astro";
 import { render } from "astro:content";
-import { Image } from "astro:assets";
 /* the 600 weight is used by the figures inside some posts */
 import "@fontsource/hanken-grotesk/600.css";
 import { BLOG_CATEGORIES, blogOn, SLACK_URL } from "../../data/site";
-import { getPosts, type Post, longDate, isoDate, readTime } from "../../data/blog";
+import { getPosts, type Post, longDate, isoDate, readTime, seed } from "../../data/blog";
+import { sanityImg } from "../../lib/portable-text";
 import "../../styles/blog.css";
 
 export async function getStaticPaths() {
@@ -74,7 +74,9 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
           )}
 
           <div class="prose" data-prose>
-            {d.cover && <Image class="phero" src={d.cover} alt={d.coverAlt} widths={[720, 1080, 1440]} sizes="(max-width: 767px) 100vw, 720px" loading="eager" />}
+            {d.cover
+              ? <img class="phero" src={sanityImg(d.cover.url, 1440)} srcset={[720, 1080, 1440].map((w) => `${sanityImg(d.cover!.url, w)} ${w}w`).join(", ")} sizes="(max-width: 767px) 100vw, 720px" width={d.cover.width} height={d.cover.height} alt={d.coverAlt} loading="eager" />
+              : <div class="cover phero phero--art" aria-hidden="true"><canvas data-cv={d.art} data-seed={seed(post.id)}></canvas></div>}
             <Content />
             {d.cite && (
               <div class="cite">

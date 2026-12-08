@@ -1,6 +1,6 @@
 ---
 /* BLOG · listing. The design from the review file "Prescera Labs - All Pages Draft V1 (22-10-26)" (blog page, index view),
-   on the live site's nav, footer and mobile bar. Posts come from src/content/blog (see src/content.config.ts).
+   on the live site's nav, footer and mobile bar. Posts come from Sanity (see src/lib/sanity.ts and src/content.config.ts).
    Every card is in the HTML for search engines; src/scripts/blog-list.js adds search, category filter, sort and pages.
    A rest route ([...index]) so /blog can be left out of the build while SHOW_BLOG is false (src/data/site.ts). */
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -46,7 +46,7 @@ const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => counts[k] > 0);
               <kbd aria-hidden="true">/</kbd>
               <button type="button" class="search__x" aria-label="Clear search" data-clear hidden>×</button>
             </label>
-            <p class="tries" hidden><span>Try</span><button type="button" data-try="Bluetooth">Bluetooth</button><button type="button" data-try="kernel">Kernel</button><button type="button" data-try="L2CAP">L2CAP</button></p>
+            <p class="tries" hidden><span>Try</span><button type="button" data-try="Linux">Linux</button><button type="button" data-try="kernel">Kernel</button><button type="button" data-try="exploit">Exploit</button></p>
           </div>
         </div>
       </div>

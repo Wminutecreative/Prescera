@@ -2,8 +2,8 @@
 /* One blog card. kind: "lg" = the big featured card (shows the description), "row" = the two beside it, "" = the grid.
    The cover is drawn by src/scripts/blog-covers.js. data-* attributes feed the listing's search, filter and sort.
    A post marked soon: true has no page yet, so its card is not a link and says "Coming soon". */
-import { Image } from "astro:assets";
 import { BLOG_CATEGORIES } from "../../data/site";
+import { sanityImg } from "../../lib/portable-text";
 import { type Post, postUrl, shortDate, isoDate, readTime, seed } from "../../data/blog";
 
 interface Props { post: Post; kind?: "lg" | "row" | ""; grid?: boolean }
@@ -21,7 +21,7 @@ const Tag = d.soon ? "div" : "a";
   data-q={grid ? `${d.title} ${d.description} ${cat}`.toLowerCase() : undefined}
 >
   <div class="cover">{d.cover
-    ? <Image src={d.cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 60vw" loading={kind === "lg" ? "eager" : "lazy"} />
+    ? <img src={sanityImg(d.cover.url, 1200)} srcset={[480, 800, 1200].map((w) => `${sanityImg(d.cover!.url, w)} ${w}w`).join(", ")} sizes="(max-width: 767px) 100vw, 60vw" width={d.cover.width} height={d.cover.height} alt="" loading={kind === "lg" ? "eager" : "lazy"} decoding="async" />
     : <canvas data-cv={d.art} data-seed={seed(post.id)} aria-hidden="true"></canvas>}</div>
   <div class="card__body">
     <div class="card__tags"><span class={`bchip bchip--${d.category}`}>{cat}</span></div>
