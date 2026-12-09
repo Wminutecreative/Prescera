@@ -5,11 +5,9 @@ export interface NavLink { label: string; href: string; soon?: boolean }
 /* The blog is hidden on the live site for now: false takes it out of the nav and footer and stops /blog being built.
    It still shows in `npm run dev`, so posts written in Sanity can be checked locally.
    Set this to true to show the blog on the live site too. */
-export const SHOW_BLOG = false;
+export const SHOW_BLOG = true;
 export const blogOn = SHOW_BLOG || import.meta.env.DEV;
 
-/* the Slack community invite, used by the box at the end of every blog post. Put the invite link here. */
-export const SLACK_URL = "#";
 
 /* Links are root-relative so they work from every page. */
 export const NAV_LINKS: NavLink[] = [

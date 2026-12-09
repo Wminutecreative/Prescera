@@ -30,6 +30,14 @@ export const post = defineType({
       options: { source: "title", maxLength: 80 },
       validation: (r) => r.required(),
     }),
+    defineField({
+      name: "authors",
+      type: "array",
+      title: "Authors",
+      description: "Pick from Authors, or create a new one here. Shown under the title.",
+      group: "content",
+      of: [{ type: "reference", to: [{ type: "author" }] }],
+    }),
     defineField({ name: "date", type: "date", group: "content", initialValue: () => new Date().toISOString().slice(0, 10), validation: (r) => r.required() }),
     defineField({ name: "category", type: "string", group: "content", options: { list: CATEGORIES, layout: "radio" }, initialValue: "research", validation: (r) => r.required() }),
     defineField({
@@ -71,7 +79,7 @@ export const post = defineType({
   ],
   orderings: [{ title: "Newest first", name: "dateDesc", by: [{ field: "date", direction: "desc" }] }],
   preview: {
-    select: { title: "title", date: "date", category: "category", media: "cover" },
-    prepare: ({ title, date, category, media }) => ({ title, subtitle: [date, CATEGORIES.find((c) => c.value === category)?.title].filter(Boolean).join(" · "), media }),
+    select: { title: "title", date: "date", category: "category", media: "cover", author: "authors.0.name" },
+    prepare: ({ title, date, category, media, author }) => ({ title, subtitle: [date, CATEGORIES.find((c) => c.value === category)?.title, author].filter(Boolean).join(" · "), media }),
   },
 });

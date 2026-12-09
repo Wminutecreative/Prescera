@@ -16,6 +16,7 @@ const IMG = `..., "url": asset->url, "w": asset->metadata.dimensions.width, "h":
 const QUERY = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))]{
   _id, _updatedAt, title, "slug": slug.current, description, abstract, date, category, label, readTime, art,
   "cover": cover{ alt, "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height },
+  "authors": authors[]->{ name, role, url, "photo": photo.asset->url },
   featured, facts[]{ label, value }, math, cite, ctaText, soon,
   body[]{ ..., _type == "image" => { ${IMG} }, _type == "foldOut" => { ..., body[]{ ..., _type == "image" => { ${IMG} } } } }
 }`;

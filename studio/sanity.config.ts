@@ -20,6 +20,7 @@ export default defineConfig({
               .title("Blog posts")
               .schemaType("post")
               .child(S.documentTypeList("post").title("Blog posts").defaultOrdering([{ field: "date", direction: "desc" }])),
+            S.documentTypeListItem("author").title("Authors"),
           ]),
     }),
     /* a query playground for developers (the "Vision" tab) */

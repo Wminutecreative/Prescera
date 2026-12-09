@@ -41,6 +41,13 @@ const blog = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     category: z.enum(Object.keys(BLOG_CATEGORIES) as [keyof typeof BLOG_CATEGORIES, ...(keyof typeof BLOG_CATEGORIES)[]]),
+    /* picked from "Authors" in Sanity; shown under the title */
+    authors: z.array(z.object({
+      name: z.string(),
+      role: z.string().nullish(),
+      url: z.string().url().nullish(),
+      photo: z.string().url().nullish(),
+    })).default([]),
     /* optional series label shown in the byline, e.g. "Report 001" */
     label: z.string().optional(),
     /* the abstract under the title on the post page; falls back to the description */
