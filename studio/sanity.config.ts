@@ -1,4 +1,4 @@
-/* Prescera Studio: where blog posts are written. Publishing a post rebuilds the website (a Sanity webhook calls a Vercel deploy hook).
+/* Prescera Studio: where blog posts and the About page's team are edited. Publishing rebuilds the website (a Sanity webhook calls a Vercel deploy hook).
    Run it on your machine with `npm run dev` (http://localhost:3333), or open the hosted copy at https://prescera.sanity.studio. */
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
@@ -20,7 +20,10 @@ export default defineConfig({
               .title("Blog posts")
               .schemaType("post")
               .child(S.documentTypeList("post").title("Blog posts").defaultOrdering([{ field: "date", direction: "desc" }])),
-            S.documentTypeListItem("author").title("Authors"),
+            S.listItem()
+              .title("Team")
+              .schemaType("teamMember")
+              .child(S.documentTypeList("teamMember").title("Team").defaultOrdering([{ field: "order", direction: "asc" }, { field: "name", direction: "asc" }])),
           ]),
     }),
     /* a query playground for developers (the "Vision" tab) */

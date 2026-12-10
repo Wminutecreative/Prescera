@@ -461,3 +461,8 @@ html.no-motion .bc:hover, html.no-motion .pc:hover { transform: none !important;
 .role__m.is-set { color: var(--fg-2); }
 .roles__none { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--fg-3); }
 
+
+/* a blog author's name links to /about#team-<name>: land below the fixed nav and mark the card briefly */
+.tm { scroll-margin-top: calc(var(--nav) + 48px); }
+.tm:target .tm__ph img, .tm:target .tm__ini { animation: tm-hi 2.4s var(--ease) 1; }
+@keyframes tm-hi { 0%, 60% { box-shadow: 0 0 0 3px var(--attack, #E8703A); } 100% { box-shadow: 0 0 0 1px var(--line); } }

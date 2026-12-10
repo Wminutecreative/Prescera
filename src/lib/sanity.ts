@@ -1,4 +1,4 @@
-/* Blog posts from Sanity (edited in the Studio in studio/). Read at build time over Sanity's public API: the dataset is public,
+/* Blog posts and the team from Sanity (edited in the Studio in studio/). Read at build time over Sanity's public API: the dataset is public,
    so no token is needed, and only published posts come back (drafts stay private in Sanity).
    Publishing a post calls a Vercel deploy hook, which rebuilds the site with it. */
 import type { Loader } from "astro/loaders";
@@ -16,7 +16,7 @@ const IMG = `..., "url": asset->url, "w": asset->metadata.dimensions.width, "h":
 const QUERY = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))]{
   _id, _updatedAt, title, "slug": slug.current, description, abstract, date, category, label, readTime, art,
   "cover": cover{ alt, "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height },
-  "authors": authors[]->{ name, role, url, "photo": photo.asset->url },
+  "authors": authors[]->{ name, role, "slug": slug.current, "photo": photo.asset->url, hidden },
   featured, facts[]{ label, value }, math, cite, ctaText, soon,
   body[]{ ..., _type == "image" => { ${IMG} }, _type == "foldOut" => { ..., body[]{ ..., _type == "image" => { ${IMG} } } } }
 }`;
@@ -60,6 +60,42 @@ export function sanityPosts(): Loader {
         store.set({ id: slug, data, body: md, rendered: await renderMarkdown(md), digest: generateDigest(_id + _updatedAt) });
       }
       logger.info(`${posts.length} post${posts.length === 1 ? "" : "s"} from Sanity`);
+    },
+  };
+}
+
+/* the About page's team. Hidden people come back too: they show in `npm run dev` only (see Team.astro). */
+const TEAM_QUERY = `*[_type == "teamMember" && defined(slug.current) && !(_id in path("drafts.**"))]{
+  _id, _updatedAt, name, "slug": slug.current, role, group, order, summary, bio, linkedin, scholar, website, x, hidden,
+  "photo": photo{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height }
+}`;
+
+type SanityPerson = {
+  _id: string; _updatedAt: string; slug: string; bio?: Block[]; hidden?: boolean;
+  photo?: { url?: string; w?: number; h?: number } | null;
+  [k: string]: unknown;
+};
+
+export function sanityTeam(): Loader {
+  return {
+    name: "sanity-team",
+    async load({ store, parseData, renderMarkdown, generateDigest, logger }) {
+      const people = await sanityQuery<SanityPerson[]>(TEAM_QUERY);
+      store.clear();
+      for (const p of people) {
+        const { _id, _updatedAt, slug, bio, photo, hidden, ...rest } = p;
+        const md = bio?.length ? toMarkdown(bio) : "";
+        const data = await parseData({
+          id: slug,
+          data: clean({
+            ...rest,
+            draft: Boolean(hidden),
+            photo: photo?.url ? { url: photo.url, width: photo.w ?? 800, height: photo.h ?? 800 } : undefined,
+          }),
+        });
+        store.set({ id: slug, data, body: md.trim(), rendered: await renderMarkdown(md), digest: generateDigest(_id + _updatedAt) });
+      }
+      logger.info(`${people.length} team member${people.length === 1 ? "" : "s"} from Sanity`);
     },
   };
 }

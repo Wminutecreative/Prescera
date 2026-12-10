@@ -2,9 +2,9 @@
 /* One person: round photo (initials when there is none), link buttons on the photo (shown on hover or focus,
    always on touch screens), name, role, and the card bio clamped to three lines.
    "Read more" shows when the bio runs past three lines or the full bio is longer than the card bio; it opens the
-   popup with a copy of this card's hidden full-bio block (full bio from the Markdown body, and every link). */
-import { Image } from "astro:assets";
+   popup with a copy of this card's hidden full-bio block (full bio from Sanity, and every link). */
 import { render, type CollectionEntry } from "astro:content";
+import { sanityImg } from "../../lib/portable-text";
 
 interface Props { person: CollectionEntry<"team"> }
 const { person } = Astro.props;
@@ -23,10 +23,11 @@ const links = [
   { href: x, label: "X", icon: "x" },
 ].filter((l) => l.href);
 ---
-<li class="tm rv" data-tm>
+<!-- id: blog post authors link here, e.g. /about#team-swastika-yadav -->
+<li class="tm rv" id={`team-${person.id}`} data-tm>
   <div class="tm__ph">
     {photo ? (
-      <Image src={photo} alt={name} widths={[176, 352]} sizes="176px" data-tm-img />
+      <img src={sanityImg(photo.url, 352)} srcset={`${sanityImg(photo.url, 176)} 176w, ${sanityImg(photo.url, 352)} 352w`} sizes="176px" width={photo.width} height={photo.height} alt={name} loading="lazy" decoding="async" data-tm-img />
     ) : (
       <div class="tm__ini" role="img" aria-label={name} data-tm-img>{initials}</div>
     )}

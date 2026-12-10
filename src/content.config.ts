@@ -1,15 +1,13 @@
 /* Content collections.
    - blog: written in Sanity (the Studio is in studio/) and read at build time by src/lib/sanity.ts.
-   - team: edited by hand or through Pages CMS (see .pages.yml): one Markdown file per person in src/content/team/. Photos live in src/assets/team/ and are optimised at build. */
+   - team: also edited in Sanity ("Team" in the Studio), read by src/lib/sanity.ts. Photos come from Sanity's image CDN. */
 import { defineCollection, z } from "astro:content";
-import { glob } from "astro/loaders";
-import { sanityPosts } from "./lib/sanity";
+import { sanityPosts, sanityTeam } from "./lib/sanity";
 import { TEAM_GROUPS, BLOG_CATEGORIES, BLOG_ART } from "./data/site";
 
 const team = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/team" }),
-  schema: ({ image }) =>
-    z.object({
+  loader: sanityTeam(),
+  schema: z.object({
       name: z.string(),
       /* leave empty until the title is confirmed */
       role: z.string().default(""),
@@ -20,13 +18,13 @@ const team = defineCollection({
       /* short bio on the card (three lines show); the body is the full bio in the "Read more" popup.
          Leave empty to use the body on the card too. */
       summary: z.string().default(""),
-      photo: image().optional(),
+      photo: z.object({ url: z.string().url(), width: z.number(), height: z.number() }).optional(),
       linkedin: z.string().url().optional().or(z.literal("")),
       scholar: z.string().url().optional().or(z.literal("")),
       /* any other profile (university page, personal site) */
       website: z.string().url().optional().or(z.literal("")),
       x: z.string().url().optional().or(z.literal("")),
-      /* drafts show in `npm run dev` only, never on the live site */
+      /* "Hide from the live site" in Sanity: shows in `npm run dev` only */
       draft: z.boolean().default(false),
     }),
 });
@@ -41,12 +39,13 @@ const blog = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     category: z.enum(Object.keys(BLOG_CATEGORIES) as [keyof typeof BLOG_CATEGORIES, ...(keyof typeof BLOG_CATEGORIES)[]]),
-    /* picked from "Authors" in Sanity; shown under the title */
+    /* picked from "Team" in Sanity; shown under the title, each linking to their card on the About page */
     authors: z.array(z.object({
       name: z.string(),
       role: z.string().nullish(),
-      url: z.string().url().nullish(),
+      slug: z.string().nullish(),
       photo: z.string().url().nullish(),
+      hidden: z.boolean().nullish(),
     })).default([]),
     /* optional series label shown in the byline, e.g. "Report 001" */
     label: z.string().optional(),

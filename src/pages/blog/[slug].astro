@@ -47,16 +47,20 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
             {d.authors.length > 0 && (
               <ul class="authors" aria-label="Written by">
                 {d.authors.map((a) => {
-                  const Name = a.url ? "a" : "span";
+                  /* links to the person's card on the About page; people hidden from the live team grid don't link */
+                  const href = a.slug && !a.hidden ? `/about#team-${a.slug}` : undefined;
+                  const Tag = href ? "a" : "div";
                   return (
-                    <li class="author">
-                      {a.photo
-                        ? <img class="author__img" src={sanityImg(a.photo, 96)} width="48" height="48" alt="" loading="eager" />
-                        : <span class="author__img author__img--none" aria-hidden="true">{a.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>}
-                      <span class="author__txt">
-                        <Name class="author__name" {...(a.url ? { href: a.url, target: "_blank", rel: "noopener" } : {})}>{a.name}</Name>
-                        {a.role && <span class="author__role">{a.role}</span>}
-                      </span>
+                    <li>
+                      <Tag class="author" href={href}>
+                        {a.photo
+                          ? <img class="author__img" src={sanityImg(a.photo, 96)} width="40" height="40" alt="" loading="eager" />
+                          : <span class="author__img author__img--none" aria-hidden="true">{a.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>}
+                        <span class="author__txt">
+                          <span class="author__name">{a.name}</span>
+                          {a.role && <span class="author__role">{a.role}</span>}
+                        </span>
+                      </Tag>
                     </li>
                   );
                 })}
