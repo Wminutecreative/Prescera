@@ -20,6 +20,28 @@ const isCur = (href: string) => href !== "/" && (path === href || path.startsWit
     </div>
   </div>
   <div class="mmenu" id="m-menu" hidden data-mmenu>
-    {NAV_LINKS.map((l) => { const cur = isCur(l.href); return <a href={l.href} class={cur ? "is-cur" : undefined} aria-current={cur ? "page" : undefined} data-soon={l.soon ? "" : undefined}>{l.label}</a>; })}
+    <nav class="mmenu__in" aria-label="Menu">
+      {NAV_LINKS.map((l) => { const cur = isCur(l.href); return <a href={l.href} class={cur ? "is-cur" : undefined} aria-current={cur ? "page" : undefined} data-soon={l.soon ? "" : undefined}><span>{l.label}</span><i aria-hidden="true">→</i></a>; })}
+    </nav>
   </div>
 </header>
+
+<script>
+  /* phone menu: the button opens the card below the bar; a link, a tap outside, Escape or a wider window closes it */
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu]");
+  const menu = document.querySelector<HTMLElement>("[data-mmenu]");
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);
+    };
+    const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+    btn.addEventListener("click", () => set(!isOpen()));
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { if (!a.hasAttribute("data-soon")) set(false); }));
+    document.addEventListener("click", (e) => { if (isOpen() && !menu.contains(e.target as Node) && !btn.contains(e.target as Node)) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { set(false); btn.focus(); } });
+    matchMedia("(min-width: 861px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+  }
+</script>

@@ -642,3 +642,8 @@ html.no-motion .blog .card:hover{transform:none!important}
 .blog a.author:hover .author__name{text-decoration-color:var(--text)}
 .blog a.author:hover .author__img{border-color:var(--text)}
 .blog .author__role{font-size:14px;color:var(--subtle)}
+
+/* figure labels and the "In short" heading in normal sentence case, without wide letter spacing */
+.l2-fig .l2-ml{font:500 14px 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:0}
+.l2-fig .l2-to{font:500 14px 'Hanken Grotesk',system-ui,sans-serif;fill:#F07A44}
+.blog .prose .pbe-short__h{letter-spacing:0;text-transform:none;font-size:15px}

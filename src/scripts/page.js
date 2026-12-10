@@ -311,26 +311,10 @@
 
     /* ---------- nav, menu, mobile bar */
     var nav = $("[data-nav]"),
-        menuB = $("[data-menu]"),
-        mm = $("[data-mmenu]"),
         mbar = $("[data-mbar]"),
         heroEl = $(".hero"),
         briefEl = $("#briefing");
-    if (menuB && mm) {
-        menuB.addEventListener("click", function() {
-            var o = menuB.getAttribute("aria-expanded") !== "true";
-            menuB.setAttribute("aria-expanded", o ? "true" : "false");
-            menuB.setAttribute("aria-label", o ? "Close menu" : "Open menu");
-            mm.hidden = !o;
-        });
-        $$("a", mm).forEach(function(a) { a.addEventListener("click", function() { if (!a.hasAttribute("data-soon")) menuB.click(); }); });
-        D.addEventListener("keydown", function(e) {
-            if (e.key === "Escape" && menuB.getAttribute("aria-expanded") === "true") {
-                menuB.click();
-                menuB.focus();
-            }
-        });
-    }
+    /* the phone menu's open and close lives in src/components/Header.astro, so it works on every page */
     var heroOut = false,
         briefIn = false;
     if (mbar) {
