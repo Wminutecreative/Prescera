@@ -647,3 +647,10 @@ html.no-motion .blog .card:hover{transform:none!important}
 .l2-fig .l2-ml{font:500 14px 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:0}
 .l2-fig .l2-to{font:500 14px 'Hanken Grotesk',system-ui,sans-serif;fill:#F07A44}
 .blog .prose .pbe-short__h{letter-spacing:0;text-transform:none;font-size:15px}
+
+/* links in a post: orange, underlined only on hover */
+.blog .prose p a,.blog .prose li a,.blog .prose td a,.blog .prose .l2-cap a{color:#E8703A;text-decoration:none;border-bottom:0;transition:color .2s}
+.blog .prose p a:hover,.blog .prose li a:hover,.blog .prose td a:hover,.blog .prose .l2-cap a:hover{color:#F28B5C;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
+/* author names: no underline until hover */
+.blog a.author .author__name{text-decoration:none}
+.blog a.author:hover .author__name{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}

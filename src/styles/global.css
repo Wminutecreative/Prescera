@@ -5603,8 +5603,10 @@ html.no-motion .form-done.is-in * {
 .mmenu .mmenu__in a:hover, .mmenu .mmenu__in a:focus-visible { background: rgba(255, 255, 255, .06); }
 .mmenu .mmenu__in a:hover i { transform: translateX(3px); }
 .mmenu .mmenu__in a.is-cur { background: rgba(255, 255, 255, .06); }
-.mmenu .mmenu__in a.is-cur span::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 10px; border-radius: 50%; background: #E8703A; vertical-align: middle; }
 .mmenu .mmenu__in .mmenu__cta { margin-top: 6px; background: var(--fg); color: #111; font-weight: 500; }
 .mmenu .mmenu__in .mmenu__cta i { color: #111; }
 .mmenu .mmenu__in .mmenu__cta:hover { background: #fff; }
 @media (min-width: 861px) { .mmenu { display: none !important; } }
+
+/* no dot under nav links (current page and hover) */
+.nav__links a::after { display: none !important; }
