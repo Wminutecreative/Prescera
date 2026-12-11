@@ -52,7 +52,7 @@ const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => counts[k] > 0);
       </div>
     </section>
 
-    <!-- 2. Category navigation: sticky under the site nav -->
+    <!-- 2. Category navigation (scrolls with the page) -->
     <section class="list" id="all" aria-labelledby="h-all">
       <div class="fbar">
         <div class="wrap fbar__in">
@@ -93,21 +93,6 @@ const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => counts[k] > 0);
       </div>
     </section>
 
-    <!-- 5. The publishing standard -->
-    <section class="bsec" id="standard" aria-labelledby="h-std">
-      <div class="wrap">
-        <header class="bsec-head">
-          <div><h2 id="h-std" class="rv">What every report contains.</h2></div>
-          <p class="lede rv">The same four parts, in the same order, so one report can be read against the next.</p>
-        </header>
-        <ol class="std">
-          <li class="rv"><span class="std__n">01</span><h3>Method</h3><p>The network, the models, how many attempts each, and how every number is counted.</p></li>
-          <li class="rv"><span class="std__n">02</span><h3>Results</h3><p>Every figure with the count behind it. Averages are labelled as averages.</p></li>
-          <li class="rv"><span class="std__n">03</span><h3>What we could not do</h3><p>The limits of the test, and what the numbers do not show.</p></li>
-          <li class="rv"><span class="std__n">04</span><h3>What we leave out</h3><p>Reports never include attack instructions or any client's data.</p></li>
-        </ol>
-      </div>
-    </section>
   </div>
 </BaseLayout>
 
