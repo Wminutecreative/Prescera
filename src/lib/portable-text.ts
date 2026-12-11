@@ -60,6 +60,15 @@ const captionHtml = (c: TextBlock[] | undefined) => (c ?? []).map((b) => inline(
 /* Sanity's image CDN resizes on the fly: ?w=720&auto=format serves WebP/AVIF at 720 px */
 export const sanityImg = (url: string, w: number) => `${url}?w=${w}&auto=format&fit=max`;
 
+/* Corrected pictures kept in public/, shown in place of these exact Sanity files (the key is the start of the asset's file name).
+   Uploading a new picture in the Studio gives it a new file name, so the Studio's version then shows again and its line here can go. */
+const REPLACED: Record<string, string> = {
+  c0ec1f319887b015ad59ac96073780da58ac10d2: "/blog/proof-by-exploit/funnel.png",
+  "76f5bcbcd69a37225e9af4b0fb64b5c949bb5e3a": "/blog/proof-by-exploit/ipsec-path.png",
+  "3b8f7980a8e978ee7e92d0f945ab4c579f4411d5": "/blog/proof-by-exploit/checksum-running-sum.png",
+};
+const replacedImg = (url: string) => REPLACED[url.split("/").pop()!.split("-")[0]];
+
 export function toMarkdown(blocks: Block[], counter = { n: 0 }): string {
   const parts: string[] = [];
   let list: string[] = [];
@@ -96,7 +105,9 @@ export function toMarkdown(blocks: Block[], counter = { n: 0 }): string {
         /* sizes up to the file's own width, so screens with 2x pixels get a sharp picture */
         const ws = [...new Set([720, 1080, 1440, 2160, 2880].filter((w) => !b.w || w < b.w).concat(b.w ? [b.w] : []))];
         const srcset = (ws.length ? ws : [b.w ?? 720]).map((w) => `${sanityImg(b.url!, w)} ${w}w`).join(", ");
-        pic = `<img class="pimg" src="${sanityImg(b.url, 1440)}" srcset="${srcset}" sizes="(max-width: 767px) 100vw, 880px" alt="${html(b.alt ?? "")}"${b.w && b.h ? ` width="${b.w}" height="${b.h}"` : ""} loading="lazy" decoding="async">`;
+        const local = replacedImg(b.url);
+        const src = local ? `src="${local}"` : `src="${sanityImg(b.url, 1440)}" srcset="${srcset}" sizes="(max-width: 767px) 100vw, 880px"`;
+        pic = `<img class="pimg" ${src} alt="${html(b.alt ?? "")}"${b.w && b.h ? ` width="${b.w}" height="${b.h}"` : ""} loading="lazy" decoding="async">`;
       }
       parts.push(pic);
       const cap = captionHtml(b.caption);
