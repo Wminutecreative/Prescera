@@ -655,3 +655,9 @@ html.no-motion .blog .card:hover{transform:none!important}
 /* author names: no underline until hover */
 .blog a.author .author__name{text-decoration:none}
 .blog a.author:hover .author__name{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+
+/* contents list: sub-headings indented under their section */
+.blog .toc a.toc__sub{padding-left:30px;font-size:14px}
+/* links inside headings (e.g. the CVE number) look like links */
+.blog .prose h2 a,.blog .prose h3 a,.blog .prose h4 a{color:#E8703A;text-decoration:none;transition:color .2s}
+.blog .prose h2 a:hover,.blog .prose h3 a:hover,.blog .prose h4 a:hover{color:#F28B5C;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

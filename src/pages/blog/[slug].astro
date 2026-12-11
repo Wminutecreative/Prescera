@@ -21,7 +21,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const d = post.data;
 const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2);
+/* sections (##) and their sub-headings (###); a heading's text after " | " (e.g. "IPsec vulnerability | tracked as CVE-...") stays out of the list */
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3).map((h) => ({ ...h, text: h.text.split(" | ")[0].trim() }));
 const url = new URL(`/blog/${post.id}`, Astro.site).href;
 const ctaText = d.ctaText || "Request early access to our vulnerability research agent.";
 const kind = d.label?.toLowerCase().startsWith("report") ? "report" : "post";
@@ -80,7 +81,7 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
             {toc.length > 1 && (
               <nav>
                 <p class="toc__h">In this {kind}</p>
-                <div class="toc" data-toc>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</div>
+                <div class="toc" data-toc>{toc.map((h) => <a href={`#${h.slug}`} class={h.depth === 3 ? "toc__sub" : undefined}>{h.text}</a>)}</div>
               </nav>
             )}
           </div>
@@ -91,13 +92,13 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
           {toc.length > 1 && (
             <details class="mtoc">
               <summary>In this {kind} <i aria-hidden="true">+</i></summary>
-              <div class="toc" data-toc>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</div>
+              <div class="toc" data-toc>{toc.map((h) => <a href={`#${h.slug}`} class={h.depth === 3 ? "toc__sub" : undefined}>{h.text}</a>)}</div>
             </details>
           )}
 
           <div class="prose" data-prose>
             {d.cover
-              ? <img class="phero" src={sanityImg(d.cover.url, 1440)} srcset={[720, 1080, 1440].map((w) => `${sanityImg(d.cover!.url, w)} ${w}w`).join(", ")} sizes="(max-width: 767px) 100vw, 720px" width={d.cover.width} height={d.cover.height} alt={d.coverAlt} loading="eager" />
+              ? <img class="phero" src={sanityImg(d.cover.url, 1440)} srcset={[720, 1080, 1440, 2160].filter((w) => w <= d.cover!.width).map((w) => `${sanityImg(d.cover!.url, w)} ${w}w`).join(", ")} sizes="(max-width: 767px) 100vw, 880px" width={d.cover.width} height={d.cover.height} alt={d.coverAlt} loading="eager" />
               : <div class="cover phero phero--art" aria-hidden="true"><canvas data-cv={d.art} data-seed={seed(post.id)}></canvas></div>}
             <Content />
             {d.cite && (

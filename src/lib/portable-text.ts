@@ -93,9 +93,10 @@ export function toMarkdown(blocks: Block[], counter = { n: 0 }): string {
         pic = fs.readFileSync(file, "utf8").trim().replace(/\n\s*\n/g, "\n"); /* an HTML block ends at a blank line */
       } else {
         if (!b.url) continue;
-        const ws = [720, 1080, 1440].filter((w) => !b.w || w <= b.w * 1.01);
+        /* sizes up to the file's own width, so screens with 2x pixels get a sharp picture */
+        const ws = [...new Set([720, 1080, 1440, 2160, 2880].filter((w) => !b.w || w < b.w).concat(b.w ? [b.w] : []))];
         const srcset = (ws.length ? ws : [b.w ?? 720]).map((w) => `${sanityImg(b.url!, w)} ${w}w`).join(", ");
-        pic = `<img class="pimg" src="${sanityImg(b.url, 1440)}" srcset="${srcset}" sizes="(max-width: 767px) 100vw, 720px" alt="${html(b.alt ?? "")}"${b.w && b.h ? ` width="${b.w}" height="${b.h}"` : ""} loading="lazy" decoding="async">`;
+        pic = `<img class="pimg" src="${sanityImg(b.url, 1440)}" srcset="${srcset}" sizes="(max-width: 767px) 100vw, 880px" alt="${html(b.alt ?? "")}"${b.w && b.h ? ` width="${b.w}" height="${b.h}"` : ""} loading="lazy" decoding="async">`;
       }
       parts.push(pic);
       const cap = captionHtml(b.caption);

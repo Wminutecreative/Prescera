@@ -92,7 +92,7 @@ if (root) {
   } else figs.forEach(play);
 
   /* ---------- contents: highlight the section being read; close the phone list after a tap ---------- */
-  const heads = $$(".prose > h2[id]", root);
+  const heads = $$(".prose > h2[id], .prose > h3[id]", root);
   const links = $$("[data-toc] a", root);
   function onScroll() {
     const y = W.innerHeight * 0.3;
