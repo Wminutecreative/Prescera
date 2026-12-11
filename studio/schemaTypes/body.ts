@@ -46,7 +46,7 @@ const text = (headings: boolean) =>
     },
   });
 
-/* a one-paragraph caption with links; the site puts "Figure N." in front of it */
+/* a one-paragraph caption with links, shown under the picture as written */
 const caption = defineField({
   name: "caption",
   title: "Caption",

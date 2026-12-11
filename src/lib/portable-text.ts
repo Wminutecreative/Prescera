@@ -99,8 +99,8 @@ export function toMarkdown(blocks: Block[], counter = { n: 0 }): string {
       }
       parts.push(pic);
       const cap = captionHtml(b.caption);
-      /* figures and images are numbered in order through the post, fold-out included */
-      if (cap || b._type === "figure") parts.push(`<p class="l2-cap">Figure ${++counter.n}.${cap ? " " + cap : ""}</p>`);
+      /* the caption exactly as written in Studio (no "Figure N." in front) */
+      if (cap) parts.push(`<p class="l2-cap">${cap}</p>`);
     } else if (b._type === "foldOut") {
       const inner = toMarkdown(b.body ?? [], counter);
       parts.push(`<details class="pbe-more">\n<summary><span><strong>${html(b.summary || "Read more")}</strong> <em>(click to read more)</em></span></summary>\n\n${inner}\n\n</details>`);

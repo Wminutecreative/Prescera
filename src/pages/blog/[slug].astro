@@ -23,7 +23,7 @@ const d = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const url = new URL(`/blog/${post.id}`, Astro.site).href;
-const ctaText = d.ctaText || "Request early access to Prescera and be among the first teams to use it.";
+const ctaText = d.ctaText || "Request early access to our vulnerability research agent.";
 const kind = d.label?.toLowerCase().startsWith("report") ? "report" : "post";
 const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${longDate(d.date)}. ${url.replace(/^https?:\/\/(www\.)?/, "")}`;
 ---
