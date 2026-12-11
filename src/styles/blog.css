@@ -656,8 +656,13 @@ html.no-motion .blog .card:hover{transform:none!important}
 .blog a.author .author__name{text-decoration:none}
 .blog a.author:hover .author__name{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
 
-/* contents list: sub-headings indented under their section */
-.blog .toc a.toc__sub{padding-left:30px;font-size:14px}
+/* contents list as a bullet list: filled dots for sections, hollow circles for their sub-headings; the section being read turns white with an orange dot */
+.blog .toc a{position:relative;display:block;border-left:0;padding:6px 0 6px 22px;font-size:15px;line-height:1.4}
+.blog .toc a::before{content:"";position:absolute;left:4px;top:calc(6px + .7em - 3px);width:6px;height:6px;border-radius:50%;background:currentColor;box-sizing:border-box}
+.blog .toc a.toc__sub{padding-left:46px;font-size:14px}
+.blog .toc a.toc__sub::before{left:26px;width:7px;height:7px;top:calc(6px + .7em - 3.5px);background:none;border:1.3px solid currentColor}
+.blog .toc a.is-on::before{background:var(--attack);border-color:var(--attack)}
+.blog .toc a.toc__sub.is-on::before{background:none}
 /* links inside headings (e.g. the CVE number) look like links */
 .blog .prose h2 a,.blog .prose h3 a,.blog .prose h4 a{color:#E8703A;text-decoration:none;transition:color .2s}
 .blog .prose h2 a:hover,.blog .prose h3 a:hover,.blog .prose h4 a:hover{color:#F28B5C;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
