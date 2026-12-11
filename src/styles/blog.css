@@ -411,7 +411,7 @@ html.bjs .blog .fchart:not(.is-on) .frow__fill{transform:scaleX(0)}
 .blog .prose > .mcta + section{padding-top:72px;border-top:1px solid var(--rule)}
 @media (max-width:991px){
 .blog .msum{display:block;margin-bottom:16px}
-.blog .mcta{display:block;margin:0 0 72px}
+.blog .mcta{display:none} /* the "Questions about this post?" card stays hidden on phones: the "Request early access" box above already covers it */
 .blog .mcta .rcta{max-width:520px}
 }
 .blog .aisum__b{gap:8px;padding:0 12px 0 10px}
