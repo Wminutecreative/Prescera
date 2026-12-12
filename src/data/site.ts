@@ -33,8 +33,7 @@ export const ABOUT = {
 /* Blog page copy, from the review file "Prescera Labs - All Pages Draft V1 (22-10-26)". */
 export const BLOG = {
   title: "Blog · Prescera Labs",
-  description: "The Prescera Labs blog: reports on how the newest AI models attack, tested on Nilgiri, our private test network. Each one gives the method, the results and the limits.",
-  lede: "Each new AI model, tested as an attacker. Reports, methods and notes on how far they get.",
+  description: "Research and writing from Prescera Labs, a cybersecurity AI lab building foundation models for cyber defence.",
 };
 
 /* Blog categories, in filter order. The key is what a post's `category` field holds; keep in sync with .pages.yml.
