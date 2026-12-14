@@ -24,8 +24,8 @@ const team = defineCollection({
       /* any other profile (university page, personal site) */
       website: z.string().url().optional().or(z.literal("")),
       x: z.string().url().optional().or(z.literal("")),
-      /* "Hide from the live site" in Sanity: shows in `npm run dev` only */
-      draft: z.boolean().default(false),
+      /* "Where to show this person" in Sanity: see teamVisible in src/lib/sanity.ts */
+      show: z.enum(["live", "dev", "none"]).default("live"),
     }),
 });
 
@@ -45,7 +45,7 @@ const blog = defineCollection({
       role: z.string().nullish(),
       slug: z.string().nullish(),
       photo: z.string().url().nullish(),
-      hidden: z.boolean().nullish(),
+      show: z.enum(["live", "dev", "none"]).nullish(),
     })).default([]),
     /* optional series label shown in the byline, e.g. "Report 001" */
     label: z.string().optional(),

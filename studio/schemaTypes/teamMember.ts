@@ -50,16 +50,26 @@ export const teamMember = defineType({
     defineField({ name: "website", type: "url", title: "Other profile URL (GitHub or website)" }),
     defineField({ name: "x", type: "url", title: "X (Twitter) URL" }),
     defineField({
-      name: "hidden",
-      type: "boolean",
-      title: "Hide from the live site",
-      description: "Still shows when the site runs locally. Hidden people can be post authors, but their name won't link anywhere.",
-      initialValue: false,
+      name: "show",
+      type: "string",
+      title: "Where to show this person",
+      description: "Press Publish after changing this. Hidden people can still be post authors; their name only links where their card shows.",
+      options: {
+        list: [
+          { value: "live", title: "Live and dev sites" },
+          { value: "dev", title: "Dev site only (prescera-dev.vercel.app)" },
+          { value: "none", title: "Hidden everywhere" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "live",
     }),
+    /* the old on/off switch; still read by the website when "Where to show this person" is empty */
+    defineField({ name: "hidden", type: "boolean", title: "Hide from the live site (old)", hidden: true }),
   ],
   orderings: [{ title: "Order on the page", name: "order", by: [{ field: "order", direction: "asc" }, { field: "name", direction: "asc" }] }],
   preview: {
-    select: { title: "name", role: "role", group: "group", hidden: "hidden", media: "photo" },
-    prepare: ({ title, role, group, hidden, media }) => ({ title: hidden ? `${title} (hidden)` : title, subtitle: [role, group].filter(Boolean).join(" · "), media }),
+    select: { title: "name", role: "role", group: "group", hidden: "hidden", show: "show", media: "photo" },
+    prepare: ({ title, role, group, hidden, show, media }) => { const s = show ?? (hidden ? "none" : "live"); return { title: s === "dev" ? `${title} (dev only)` : s === "none" ? `${title} (hidden)` : title, subtitle: [role, group].filter(Boolean).join(" · "), media }; },
   },
 });

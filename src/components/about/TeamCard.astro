@@ -8,7 +8,7 @@ import { sanityImg } from "../../lib/portable-text";
 
 interface Props { person: CollectionEntry<"team"> }
 const { person } = Astro.props;
-const { name, role, photo, summary, linkedin, scholar, website, x, draft } = person.data;
+const { name, role, photo, summary, linkedin, scholar, website, x, show } = person.data;
 const { Content } = await render(person);
 const body = person.body?.trim() ?? "";
 const plain = (t: string) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_#>`]/g, "").replace(/\s+/g, " ").trim();
@@ -31,7 +31,7 @@ const links = [
     ) : (
       <div class="tm__ini" role="img" aria-label={name} data-tm-img>{initials}</div>
     )}
-    {draft && <span class="tm__draft">Draft · dev only</span>}
+    {show !== "live" && <span class="tm__draft">{show === "dev" ? "Dev site only" : "Hidden everywhere"}</span>}
     {links.length > 0 && (
       <div class="tm__social">
         {links.map((l) => (

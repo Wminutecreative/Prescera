@@ -5,6 +5,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AiSummary from "../../components/blog/AiSummary.astro";
 import { render } from "astro:content";
+import { teamVisible } from "../../lib/sanity";
 /* the 600 weight is used by the figures inside some posts */
 import "@fontsource/hanken-grotesk/600.css";
 import { BLOG_CATEGORIES, blogOn } from "../../data/site";
@@ -49,7 +50,7 @@ const cite = `Prescera Labs. "${d.title}"${d.label ? ` ${d.label},` : ""} ${long
               <ul class="authors" aria-label="Written by">
                 {d.authors.map((a) => {
                   /* links to the person's card on the About page; people hidden from the live team grid don't link */
-                  const href = a.slug && !a.hidden ? `/about#team-${a.slug}` : undefined;
+                  const href = a.slug && teamVisible(a.show) ? `/about#team-${a.slug}` : undefined;
                   const Tag = href ? "a" : "div";
                   return (
                     <li>

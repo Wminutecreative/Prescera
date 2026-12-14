@@ -21,7 +21,7 @@ const LIVE_FILTER = IS_LIVE_SITE ? ` && live != false` : "";
 const QUERY = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))${LIVE_FILTER}]{
   _id, _updatedAt, title, "slug": slug.current, description, abstract, date, category, label, readTime, art,
   "cover": cover{ alt, "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height },
-  "authors": authors[]->{ name, role, "slug": slug.current, "photo": photo.asset->url, hidden },
+  "authors": authors[]->{ name, role, "slug": slug.current, "photo": photo.asset->url, "show": coalesce(show, select(hidden == true => "none", "live")) },
   featured, facts[]{ label, value }, math, cite, ctaText, soon,
   body[]{ ..., _type == "image" => { ${IMG} }, _type == "foldOut" => { ..., body[]{ ..., _type == "image" => { ${IMG} } } } }
 }`;
@@ -69,14 +69,20 @@ export function sanityPosts(): Loader {
   };
 }
 
-/* the About page's team. Hidden people come back too: they show in `npm run dev` only (see Team.astro). */
+/* "Where to show this person" in Sanity: live = both sites, dev = the dev site only, none = nowhere (only in `npm run dev`).
+   People saved before the choice existed use the old "Hide from the live site" switch: on = none, off = live. */
+export type TeamShow = "live" | "dev" | "none";
+export const teamVisible = (show: TeamShow | null | undefined) =>
+  import.meta.env.DEV || (show ?? "live") === "live" || (show === "dev" && !IS_LIVE_SITE);
+
+/* the About page's team. Everyone comes back; Team.astro keeps the ones teamVisible allows. */
 const TEAM_QUERY = `*[_type == "teamMember" && defined(slug.current) && !(_id in path("drafts.**"))]{
-  _id, _updatedAt, name, "slug": slug.current, role, group, order, summary, bio, linkedin, scholar, website, x, hidden,
+  _id, _updatedAt, name, "slug": slug.current, role, group, order, summary, bio, linkedin, scholar, website, x, "show": coalesce(show, select(hidden == true => "none", "live")),
   "photo": photo{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height }
 }`;
 
 type SanityPerson = {
-  _id: string; _updatedAt: string; slug: string; bio?: Block[]; hidden?: boolean;
+  _id: string; _updatedAt: string; slug: string; bio?: Block[];
   photo?: { url?: string; w?: number; h?: number } | null;
   [k: string]: unknown;
 };
@@ -88,13 +94,12 @@ export function sanityTeam(): Loader {
       const people = await sanityQuery<SanityPerson[]>(TEAM_QUERY);
       store.clear();
       for (const p of people) {
-        const { _id, _updatedAt, slug, bio, photo, hidden, ...rest } = p;
+        const { _id, _updatedAt, slug, bio, photo, ...rest } = p;
         const md = bio?.length ? toMarkdown(bio) : "";
         const data = await parseData({
           id: slug,
           data: clean({
             ...rest,
-            draft: Boolean(hidden),
             photo: photo?.url ? { url: photo.url, width: photo.w ?? 800, height: photo.h ?? 800 } : undefined,
           }),
         });
