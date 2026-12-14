@@ -20,6 +20,14 @@ export const post = defineType({
     { name: "extras", title: "Extras" },
   ],
   fields: [
+    defineField({
+      name: "live",
+      type: "boolean",
+      title: "Show on live site",
+      description: "Off: after Publish, the post shows on the dev site only (prescera-dev.vercel.app). Turn on and Publish again to put it on presceralabs.ai.",
+      group: ["content", "card"],
+      initialValue: false,
+    }),
     defineField({ name: "title", type: "string", group: "content", validation: (r) => r.required() }),
     defineField({
       name: "slug",
@@ -80,7 +88,7 @@ export const post = defineType({
   ],
   orderings: [{ title: "Newest first", name: "dateDesc", by: [{ field: "date", direction: "desc" }] }],
   preview: {
-    select: { title: "title", date: "date", category: "category", media: "cover", author: "authors.0.name" },
-    prepare: ({ title, date, category, media, author }) => ({ title, subtitle: [date, CATEGORIES.find((c) => c.value === category)?.title, author].filter(Boolean).join(" · "), media }),
+    select: { title: "title", date: "date", category: "category", media: "cover", author: "authors.0.name", live: "live" },
+    prepare: ({ title, date, category, media, author, live }) => ({ title, subtitle: [live === false ? "Dev only" : "", date, CATEGORIES.find((c) => c.value === category)?.title, author].filter(Boolean).join(" · "), media }),
   },
 });

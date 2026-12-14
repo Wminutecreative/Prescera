@@ -13,7 +13,12 @@ export const SANITY = {
 
 /* image fields come back with their URL and size */
 const IMG = `..., "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height`;
-const QUERY = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))]{
+/* The live site builds from the main branch and shows only posts with "Show on live site" on. The dev site (Development branch)
+   and local builds show every published post. Posts from before the switch existed have no value and count as live.
+   LIVE_SITE=true or false in Vercel overrides the branch check. */
+export const IS_LIVE_SITE = process.env.LIVE_SITE ? process.env.LIVE_SITE === "true" : process.env.VERCEL_GIT_COMMIT_REF === "main";
+const LIVE_FILTER = IS_LIVE_SITE ? ` && live != false` : "";
+const QUERY = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))${LIVE_FILTER}]{
   _id, _updatedAt, title, "slug": slug.current, description, abstract, date, category, label, readTime, art,
   "cover": cover{ alt, "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height },
   "authors": authors[]->{ name, role, "slug": slug.current, "photo": photo.asset->url, hidden },
@@ -59,7 +64,7 @@ export function sanityPosts(): Loader {
         });
         store.set({ id: slug, data, body: md, rendered: await renderMarkdown(md), digest: generateDigest(_id + _updatedAt) });
       }
-      logger.info(`${posts.length} post${posts.length === 1 ? "" : "s"} from Sanity`);
+      logger.info(`${posts.length} post${posts.length === 1 ? "" : "s"} from Sanity (${IS_LIVE_SITE ? "live site: dev-only posts left out" : "dev site: all published posts"})`);
     },
   };
 }
