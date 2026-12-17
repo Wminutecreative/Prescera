@@ -29,7 +29,7 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
   <section class="inv2 inv2--r3 inv2--r4 inv2--r5 inv2--r6 inv2--r7 inv2--r8 inv2--r9 inv2--r10" id="investors" aria-labelledby="h-inv">
     <div class="inv2_wrap">
       <header class="inv2_head">
-        <p class="inv2_eyebrow">Investors</p>
+        {/* <p class="inv2_eyebrow">Investors</p> */}
         <h2 class="inv2_h2" id="h-inv">Our investors.</h2>
         <p class="inv2_lede">Backed by two venture firms and a group of angel investors.</p>
         <ul class="inv2_firms" aria-label="Venture firms">
@@ -46,7 +46,7 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
             const inner = (
               <Fragment>
                 <span class="inv2_av" aria-hidden="true">{a.photo ? <img src={a.photo} alt="" loading="lazy" /> : initials(a.name)}</span>
-                <span class="inv2_who"><span class="inv2_name">{a.name}</span>{a.role && <span class="inv2_role">{a.role}</span>}</span>
+                <span class="inv2_who"><span class="inv2_name">{a.name}{a.linkedin && <span class="inv2_go" aria-hidden="true">↗</span>}</span>{a.role && <span class="inv2_role">{a.role}</span>}</span>
               </Fragment>
             );
             return (
@@ -203,4 +203,12 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
 @media (max-width:599px){#investors .inv2_head .inv2_logo{height:24px}#investors .inv2_head .inv2_logo[src*="pratithi"]{height:31px}}
 /* firm names in type until the logo files arrive */
 .inv2 .inv2_mark-name{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1;color:var(--text);white-space:nowrap}
+/* hover for the LinkedIn links: comes last so the stacked design variants above don't cancel it */
+#investors a.inv2_angel .inv2_name{transition:color .25s var(--ease)}
+#investors a.inv2_angel .inv2_go{display:inline-block;margin-left:6px;color:var(--model);opacity:0;transform:translate(-3px,3px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+#investors a.inv2_angel .inv2_av{transition:box-shadow .3s var(--ease)}
+#investors a.inv2_angel:hover .inv2_name,#investors a.inv2_angel:focus-visible .inv2_name{color:var(--model)}
+#investors a.inv2_angel:hover .inv2_go,#investors a.inv2_angel:focus-visible .inv2_go{opacity:1;transform:none}
+#investors a.inv2_angel:hover .inv2_av,#investors a.inv2_angel:focus-visible .inv2_av{box-shadow:0 0 0 3px rgba(var(--model-rgb),.18),inset 0 0 0 1px var(--model)}
+#investors a.inv2_angel:hover .inv2_av img,#investors a.inv2_angel:focus-visible .inv2_av img{filter:none}
 </style>
