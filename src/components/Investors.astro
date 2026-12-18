@@ -198,9 +198,9 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
 /* firm logos sit under the heading, small and left-aligned */
 #investors .inv2_head .inv2_firms{grid-column:1;display:flex;flex-direction:row;justify-content:flex-start;flex-wrap:wrap;align-items:center;gap:20px 40px;margin:28px 0 0;padding:0;background:none}
 #investors .inv2_head .inv2_firm,#investors .inv2_head .inv2_mark{display:block;width:auto;min-height:0;padding:0}
-#investors .inv2_head .inv2_logo{display:block;height:28px;width:auto;max-height:none;max-width:none}
-#investors .inv2_head .inv2_logo[src*="pratithi"]{height:36px}
-@media (max-width:599px){#investors .inv2_head .inv2_logo{height:24px}#investors .inv2_head .inv2_logo[src*="pratithi"]{height:31px}}
+#investors .inv2_head .inv2_logo{display:block;height:34px;width:auto;max-height:none;max-width:none}
+#investors .inv2_head .inv2_logo[src*="pratithi"]{height:44px}
+@media (max-width:599px){#investors .inv2_head .inv2_logo{height:28px}#investors .inv2_head .inv2_logo[src*="pratithi"]{height:36px}}
 /* firm names in type until the logo files arrive */
 .inv2 .inv2_mark-name{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1;color:var(--text);white-space:nowrap}
 /* hover for the LinkedIn links: comes last so the stacked design variants above don't cancel it */
