@@ -12,9 +12,9 @@ import { IS_LIVE_SITE } from "../lib/sanity";
 const SHOW_ON_LIVE = false;
 const show = SHOW_ON_LIVE || !IS_LIVE_SITE;
 
-const FIRMS: { name: string; logo?: string }[] = [
-  { name: "Peak XV", logo: "/investors/peak-xv.svg" },
-  { name: "Pratithi Investments", logo: "/investors/pratithi.svg" },
+const FIRMS: { name: string; logo?: string; url?: string }[] = [
+  { name: "Peak XV", logo: "/investors/peak-xv.svg", url: "https://www.peakxv.com/" },
+  { name: "Pratithi Investments", logo: "/investors/pratithi.svg", url: "https://pratithi.com/" },
 ];
 
 const ANGELS: {
@@ -66,26 +66,38 @@ const initials = (n: string) =>
       <header class="inv2_head">
         {/* <p class="inv2_eyebrow">Investors</p> */}
         <h2 class="inv2_h2" id="h-inv">
-          Our investors.
+          Our investors
         </h2>
-        <p class="inv2_lede">
+        {/* <p class="inv2_lede">
           Backed by two venture firms and a group of angel investors.
-        </p>
+        </p> */}
         <ul class="inv2_firms" aria-label="Venture firms">
           {FIRMS.map((f) => (
             <li class="inv2_firm">
-              <span class="inv2_mark">
-                {f.logo ? (
-                  <img class="inv2_logo" src={f.logo} alt={f.name} />
-                ) : (
-                  <span class="inv2_mark-name">{f.name}</span>
-                )}
-              </span>
+              {f.url ? (
+                <a class="inv2_mark inv2_firm-link" href={f.url} target="_blank" rel="noopener noreferrer">
+                  {f.logo ? (
+                    <img class="inv2_logo" src={f.logo} alt={f.name} />
+                  ) : (
+                    <span class="inv2_mark-name">{f.name}</span>
+                  )}
+                  <span class="inv2_sr"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                <span class="inv2_mark">
+                  {f.logo ? (
+                    <img class="inv2_logo" src={f.logo} alt={f.name} />
+                  ) : (
+                    <span class="inv2_mark-name">{f.name}</span>
+                  )}
+                </span>
+              )}
             </li>
           ))}
         </ul>
       </header>
       <div class="inv2_board">
+        <h3 class="inv2_angels-label">We are also backed by angels</h3>
         <ul class="inv2_angels" aria-label="Angel investors">
           {ANGELS.map((a) => {
             const inner = (
@@ -928,6 +940,38 @@ const initials = (n: string) =>
     }
     #investors .inv2_angel {
       padding-inline: 0;
+    }
+  }
+  /* firm logos link to their websites */
+  #investors .inv2_firm-link {
+    display: block;
+    opacity: 0.85;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  #investors .inv2_firm-link:hover,
+  #investors .inv2_firm-link:focus-visible {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  #investors .inv2_firm-link:focus-visible {
+    outline: 2px solid #c9ced3;
+    outline-offset: 6px;
+    border-radius: 2px;
+  }
+  /* line above the angels */
+  /* subheading above the angels: same style as the card headings on the home page (e.g. "Triage", .wf__c h3) */
+  #investors .inv2_angels-label {
+    margin: 0;
+    padding: 40px 0 16px;
+    font-size: clamp(21px, 1.7vw, 24px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--fg);
+  }
+  @media (max-width: 599px) {
+    #investors .inv2_angels-label {
+      padding: 36px 0 12px;
     }
   }
 </style>
