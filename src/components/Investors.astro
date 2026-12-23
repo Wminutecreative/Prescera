@@ -5,11 +5,10 @@
    While SHOW_ON_LIVE is false the section only builds on the dev site and locally, never on presceralabs.ai.
    Firms: shown as their name in type until the official logo files arrive. Then put each file in public/investors/
    and set logo: "/investors/<file>.svg". Not linked.
-   Angels: name and LinkedIn link. Add role: "Role, Company" to show a second line, and photo: "/investors/<slug>.jpg"
-   for a picture (otherwise their initials show). */
+   Angels were removed on 23 Dec at the client's request. */
 import { IS_LIVE_SITE } from "../lib/sanity";
 
-const SHOW_ON_LIVE = false;
+const SHOW_ON_LIVE = true;
 const show = SHOW_ON_LIVE || !IS_LIVE_SITE;
 
 /* where the firm logos sit next to "Our investors": "right" (same line, right-aligned) or "below" (under the heading).
@@ -25,43 +24,6 @@ const FIRMS: { name: string; logo?: string; url?: string }[] = [
   { name: "Pratithi Investments", logo: "/investors/pratithi.svg", url: "https://pratithi.com/" },
 ];
 
-const ANGELS: {
-  name: string;
-  linkedin: string;
-  role?: string;
-  photo?: string;
-}[] = [
-  {
-    name: "Sriram Rajamani",
-    role: "Corporate Vice President, Microsoft",
-    photo: "/investors/sriram-rajamani.jpg",
-    linkedin: "https://www.linkedin.com/in/sriram-rajamani-79a467/",
-  },
-  {
-    name: "Ruchir Patwa",
-    role: "Security for AI",
-    photo: "/investors/ruchir-patwa.jpg",
-    linkedin: "https://www.linkedin.com/in/ruchirpatwa/",
-  },
-  {
-    name: "Saravanan Manivel",
-    role: "Energy industry professional, low-carbon fuels",
-    photo: "/investors/saravanan-manivel.jpg",
-    linkedin: "https://www.linkedin.com/in/saravanan-manivel-7238312/",
-  },
-  {
-    name: "Sudip Roy",
-    role: "Cofounder and CTO @ Adaption",
-    photo: "/investors/sudip-roy.jpg",
-    linkedin: "https://www.linkedin.com/in/sudip-roy-81a23b15/",
-  },
-];
-const initials = (n: string) =>
-  n
-    .split(/\s+/)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
 ---
 
 {show && (
@@ -104,52 +66,6 @@ const initials = (n: string) =>
           ))}
         </ul>
       </header>
-      <div class="inv2_board">
-        <h3 class="inv2_angels-label">We are also backed by angels</h3>
-        <ul class="inv2_angels" aria-label="Angel investors">
-          {ANGELS.map((a) => {
-            const inner = (
-              <Fragment>
-                <span class="inv2_av" aria-hidden="true">
-                  {a.photo ? (
-                    <img src={a.photo} alt="" loading="lazy" />
-                  ) : (
-                    initials(a.name)
-                  )}
-                </span>
-                <span class="inv2_who">
-                  <span class="inv2_name">
-                    {a.name}
-                    {a.linkedin && (
-                      <span class="inv2_go" aria-hidden="true">
-                        ↗
-                      </span>
-                    )}
-                  </span>
-                  {a.role && <span class="inv2_role">{a.role}</span>}
-                </span>
-              </Fragment>
-            );
-            return (
-              <li>
-                {a.linkedin ? (
-                  <a
-                    class="inv2_angel"
-                    href={a.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {inner}
-                    <span class="inv2_sr"> on LinkedIn</span>
-                  </a>
-                ) : (
-                  <div class="inv2_angel">{inner}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
     </div>
   </section>
 )}
@@ -235,12 +151,13 @@ const initials = (n: string) =>
     height: 6px;
     background: var(--model);
   }
+  /* same size as the other section headings (h2 in global.css) */
   .inv2_h2 {
     margin: 0;
-    font-size: clamp(40px, 4.2vw, 60px);
+    font-size: var(--fs-h2);
     font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
   }
   .inv2_h2 span {
     color: var(--muted);
@@ -846,6 +763,10 @@ const initials = (n: string) =>
   }
   .inv2 div.inv2_angel {
     cursor: default;
+  }
+  /* no angels below the heading any more, so no gap under it */
+  :is(#investors, #investors-2) .inv2_head {
+    margin-bottom: 0;
   }
   /* the job cards section above already ends with its own bottom spacing */
   :is(#investors, #investors-2) {
